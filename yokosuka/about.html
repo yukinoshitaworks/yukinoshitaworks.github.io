@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制作について｜横須賀線 BVE路線データ</title>
+<meta name="description" content="横須賀線（大船〜逗子）BVE路線データの制作の経緯。AI（Claude）の使い方、エージェントの構成、実際に送った依頼文、更新履歴。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand-wrap"><a class="crumb" href="../index.html">雪ノ下製作所</a><a class="brand" href="index.html">横須賀線 BVE路線データ</a></div>
+    <nav class="pages" aria-label="ページ">
+      <a href="index.html">トップ</a>
+      <a href="download.html">ダウンロード・導入</a>
+      <a href="credits.html">出典・利用条件</a>
+      <a href="about.html" aria-current="page">制作について</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-title">
+    <h1>制作について</h1>
+    <p>2013〜2017 年に手作業で作ったデータを、2026 年に AI（Claude）と相談しながら作り直しています。</p>
+  </div>
+
+  <nav class="subnav" aria-label="このページの目次">
+    <a href="#making">経緯</a>
+    <a href="#claude">Claude の使い方</a>
+    <a href="#agents">エージェントの構成</a>
+    <a href="#prompts">依頼文の記録</a>
+    <a href="#history">更新履歴</a>
+    <a href="#contact">連絡先</a>
+  </nav>
+
+  <section id="making">
+    <h2>経緯</h2>
+    <p>
+      最初の版は 2013〜2017 年に作りました。曲線標やキロポストを現地で記録して線路の形を決めましたが、沿線の建物や地形、架線柱までは手が回らず、長く未完成のままでした。
+    </p>
+    <p>
+      2026 年 11 月、Anthropic の AI「Claude」に手伝ってもらって作り直しを始めました。私が書いたのは日本語の依頼文だけで、マップの整理、公開データを読み込むプログラム、建物・地形・架線柱の自動生成、確認用のページは、Claude が書きました。
+    </p>
+    <div class="stats">
+      <div><strong>約 60 回</strong><span>最初の 3 日間に送った依頼文</span></div>
+      <div><strong>100 回以上</strong><span>記録した変更（git のコミット）</span></div>
+      <div><strong>約 9,400 行</strong><span>Claude が書いた Python</span></div>
+      <div><strong>6 つ</strong><span>同時に動かした Claude のセッション</span></div>
+    </div>
+    <p class="note">数は 2026 年 12 月 3 日時点です。</p>
+  </section>
+
+  <section id="claude">
+    <h2>Claude の使い方</h2>
+    <p>Windows のデスクトップアプリ「Claude」の Code タブ（Claude Code）を使いました。モデルは Claude Opus 5.5 です。今回使った機能は次のとおりです。</p>
+    <div class="grid">
+      <div class="card">
+        <h3>ファイルとコマンド</h3>
+        <p>パソコンの中のマップや .x を読み書きし、Python や Blender を動かします。BVE6 で読み込んで、エラーが出ないかも確かめます。</p>
+      </div>
+      <div class="card">
+        <h3>画像を見て判断する</h3>
+        <p>BVE のスクリーンショットや、航空写真に線路を重ねた図を見て、「屋根が架線柱とぶつかっている」「線路が道路をたどっている」といった誤りを見つけます。</p>
+      </div>
+      <div class="card">
+        <h3>公開データを集める</h3>
+        <p>PLATEAU、神奈川県の点群、OpenStreetMap、地理院タイルを入手し、形式を調べて変換します。出典の書き方もそのつど記録します。</p>
+      </div>
+      <div class="card">
+        <h3>複数のセッション</h3>
+        <p>作業を目的ごとに 6 つのセッションに分けて、同時に進めました。セッションどうしは、メッセージを送り合って連携します（下の図）。</p>
+      </div>
+      <div class="card">
+        <h3>Artifact（ページ）</h3>
+        <p>取材チェックリスト（スマホで現地の値や写真を記録）、線形の直す前と後の比較、点群ビューワーを、ブラウザで開けるページとして作りました。</p>
+      </div>
+      <div class="card">
+        <h3>Blender をスクリプトで動かす</h3>
+        <p>点群の断面から北鎌倉駅の上屋の寸法を測り、Claude が書いたスクリプトで Blender を動かして、屋根・柱・床を組み立てて .x に書き出しました。</p>
+      </div>
+      <div class="card">
+        <h3>スマホから続ける</h3>
+        <p>Remote Control で、パソコンで動いている作業を、スマホの Claude アプリから見て指示できます。</p>
+      </div>
+      <div class="card">
+        <h3>決めたことを覚える</h3>
+        <p>「テクスチャは自分で撮った写真だけ」「出典はそのつど書き足す」といった決まりを、メモリに残して次の会話でも守ります。</p>
+      </div>
+    </div>
+    <h3>人が受け持ったこと</h3>
+    <ul>
+      <li><strong>現地の様子：</strong>「大船の構内に木はほとんどない」「緩和曲線 5m は短すぎる」のように、実物を知っている人が直しました。</li>
+      <li><strong>推測の扱い：</strong>データが足りない所は推測になります。推測した値と、取材で確かめた値を分けて記録しています。</li>
+      <li><strong>権利の判断：</strong>他の作者の素材を使ってよいかは、利用条件を読んで自分で決めました。</li>
+      <li><strong>見た目の好み：</strong>「窓が規則正しすぎて不自然」のような感覚の判断。</li>
+    </ul>
+  </section>
+
+  <section id="agents">
+    <h2>エージェントの構成</h2>
+    <p>2 日目に、1 つの会話を目的ごとに分けました。全員が同じフォルダで作業し、自分の担当のファイルだけを変えます。線路の形を変える時は、必ず人の了承を得てから入れる決まりにしました。</p>
+    <div class="agents">
+      <div class="agent main">
+        <strong>親のセッション</strong>
+        <span>マップの整理、架線柱・架線、出典の管理、同人誌の原稿、このページ。ほかのセッションの連絡をまとめる</span>
+      </div>
+      <div class="agent-children">
+        <div class="agent"><strong>線形の推定</strong><span>線路の曲線・勾配を、地図・地形・点群と比べて確かめる。取材チェックリスト</span></div>
+        <div class="agent"><strong>PLATEAU の建物と地形</strong><span>建物・地形・道路・法面を作って並べる。干渉の検査</span></div>
+        <div class="agent"><strong>3DGS・点群のストラクチャ</strong><span>点群から駅の上屋などを作る。点群ビューワー</span></div>
+        <div class="agent"><strong>上り線の生成</strong><span>上り線の形と高さ。逗子→大船の上りシナリオ</span></div>
+        <div class="agent"><strong>シナリオ全体の確認</strong><span>全体を読み、直すべき所と素材の出所を一覧にする</span></div>
+      </div>
+    </div>
+    <h3>線路の形を直した時の連携</h3>
+    <ol class="flow">
+      <li><strong>線形の推定</strong>が、人の了承を得てマップの曲線・勾配を直す</li>
+      <li><strong>親</strong>が架線柱・架線を作り直す</li>
+      <li><strong>PLATEAU の建物と地形</strong>が、地形と建物を作り直して BVE6 で確かめる</li>
+      <li><strong>上り線の生成</strong>が、上りの下書きを作り直す</li>
+    </ol>
+    <p class="note">直しを取り消した時も、同じ順で元に戻します。新しいデータを使い始めたセッションは、出典を親に知らせ、親が借用リストに書き足します。</p>
+  </section>
+
+  <section id="prompts">
+    <h2>依頼文の記録（抜粋）</h2>
+    <p>実際に Claude に送った依頼文を、時間の順に抜粋します。文面は送ったままです（パソコンのフォルダ名は「…」で省き、座標の数値と、ほかの方の投稿・コメントは載せていません）。日時は日本時間です。</p>
+
+    <h3>11 月 29 日〜30 日　読み込みと全線の自動生成</h3>
+    <div class="prompts">
+      <div class="prompt"><span class="meta">11/29 21:56・親</span><p>Bveの路線データを製作したい。まずは従来製作していたデータ（<code>…\横須賀線</code>）を読み込んで理解してほしい</p></div>
+      <div class="prompt"><span class="meta">11/29 22:04・親</span><p>横須賀線の今の区間を完成させる。まずは路線ファイルのリファクタリングをする。Uchibo20を参考に、路線ファイルの記述を改めて、各駅や区間ごとに分割して保守性を高めてほしい。（中略）参照可能なストラクチャデータがあるか検討してほしい</p></div>
+      <div class="prompt"><span class="meta">11/29 22:09・親</span><p>並行して、360度カメラや点群データが手元にあるので、バイブコーディングによるストラクチャデータと路線ファイルの自動生成について検討してほしい。（中略）まずは実装の要件と方針をまとめて</p></div>
+      <div class="prompt"><span class="meta">11/29 22:46・自動生成</span><p>qiitaの手法はそのまま使えなかったとしても、最後に.xを出せればいいからそれまでのプロセスは参考になると思う（中略）公開予定なので、他作者のデータを無断で自分のフォルダにコピーしたり、ブログやgooglemapの写真ををテクスチャとしては使用しないで。必要なら追加で現地取材に行くので、必要な画像をリストアップして。</p></div>
+      <div class="prompt"><span class="meta">11/29 23:22・自動生成</span><p>この PC の BVE6 で読み込み確認して</p></div>
+      <div class="prompt"><span class="meta">11/30 03:24・自動生成</span><p>全線に広げよう</p></div>
+      <div class="prompt"><span class="meta">11/30 03:49・自動生成</span><p>木が線路を支障しているのはおかしい。大船構内に木はほとんどない　草が多少生えてるくらい</p></div>
+      <div class="prompt"><span class="meta">11/30 07:51・親</span><p>ひとまず557Sは動作確認した。続けよう</p></div>
+      <div class="prompt"><span class="meta">11/30 16:43・自動生成</span><p>上り線は車両センターへの入出庫の線を跨ぐために２つ橋がある。一旦橋は無視して軌道を敷いてみて。それから、逗子→大船の上り線のシナリオも作りたい。上り線のデータのドラフトを作ってみて</p></div>
+    </div>
+
+    <h3>12 月 1 日　取材の準備と、作業の分担</h3>
+    <div class="prompts">
+      <div class="prompt"><span class="meta">12/01 12:40・自動生成</span><p>取材チェックリストありがとう。表形式にして、行にキロ程、列に上り線と下り線の曲線勾配、確認事項という形にして、備考欄と写真の添付ができるようにして</p></div>
+      <div class="prompt"><span class="meta">12/01 14:13・自動生成</span><p>まだPLATEAUの精度が悪い気がする。点群データを使っての評価に切り替えよう</p></div>
+      <div class="prompt"><span class="meta">12/01 17:08・自動生成</span><p>bveの緩和曲線がサイン半波長の頃に作ったけど、実物は三次放物線なので、それが効いているかも。他線の緩和曲線もサイン半波長で計算しているので、三次放物線で直してみて</p></div>
+      <div class="prompt"><span class="meta">12/01 17:18・自動生成</span><p>自線の線形はそのままで、他線の配置をPLATEAU準拠と三次放物線の緩和曲線で直してみて。（中略）直す前に一旦結果を報告して。それで判断する</p></div>
+      <div class="prompt"><span class="meta">12/01 20:50・親</span><p>このチャットを複数のサブエージェントに分けよう<br>・線形の推定(今動いているやつ)<br>・PLATEAUのモデルによる建物と地形のモデル化<br>・3DGSや点群データを用いたストラクチャの作成と配置<br>・上り線の生成<br>・シナリオ全体の確認と調整の検討</p></div>
+      <div class="prompt"><span class="meta">12/01 23:39・PLATEAU</span><p>建物は窓が規則的過ぎて不自然。取材で写真を撮るから今はそのままにしておいて。（中略）1k450付近で沿線の左側の家の屋根が飛び出て支障してる。実際は線路わきに幅３mくらいの道路があるので、それも考慮して屋根を直して。</p></div>
+      <div class="prompt"><span class="meta">12/01 23:43・線形</span><p>鎌倉構内のR1000、緩和曲線、R750は取材済み、これは固定して再度検討してみて。一般的にTCL＝５は非常に小さい</p></div>
+    </div>
+
+    <details>
+      <summary>12 月 2 日〜3 日（続きを開く）</summary>
+      <div class="prompts">
+        <div class="prompt"><span class="meta">12/02 01:43・全体確認</span><p>bveの路線データと計測した点群/3DGSを重ねて表示できるビューワーをあらかじめ作っておいてほしい<br>点群はマウスやキーボード操作で移動や回転で手動で位置合わせする他、RANSACやICPで自動位置合わせできるとよい<br>mapファイルを編集すると瞬時にビューワーに反映できるとベスト</p></div>
+        <div class="prompt"><span class="meta">12/02 01:55・親</span><p>ところで、数値解析の分野ではV&amp;Vという概念がある。（中略）路線データと現実のギャップについて、V&amp;Vの観点からどう考えるべき？</p></div>
+        <div class="prompt"><span class="meta">12/02 07:42・線形</span><p>名越トンネルの坑口付近は上下共に立ち入りができない。長さが384mは標識から確定済み。R600と CCL、TCLは推定値。坑口の位置と上り線の位置も推定なので直していい。もっともフィットする値を推定して</p></div>
+        <div class="prompt"><span class="meta">12/02 07:59・線形</span><p>複心曲線は現地取材するので今はそのままで。名越トンネル付近をR500 TCL90の案で直そう。上り線の名越トンネル付近の位置も上り線のエージェントに作り直させて</p></div>
+        <div class="prompt"><span class="meta">12/02 08:06・線形</span><p>僕がこれまでに現地取材ができないところの線形の修正をかけたところのbefore/afterを平面図で比較したい。図を出して親のエージェントに報告しておいて</p></div>
+        <div class="prompt"><span class="meta">12/02 16:52・3DGS</span><p>このビューワーはHTMLで誰でも使えるようにならないかな？</p></div>
+        <div class="prompt"><span class="meta">12/02 20:05・親</span><p>忘れないように出典は都度書き足そう</p></div>
+        <div class="prompt"><span class="meta">12/02 20:21・線形</span><p>元の 2k976 に戻そう<br>取材で次の勾配変化点を探すしか無さそう</p></div>
+        <div class="prompt"><span class="meta">12/02 20:31・線形</span><p>artifactの取材の要点はキロ程の順番で並べ替えて。現地取材は徒歩で行うので基本的に往復が少なくなるようにする</p></div>
+        <div class="prompt"><span class="meta">12/03 00:26・3DGS</span><p>htmlだけど、自軌道も他軌道もギザギザでカントも表現出来ていなさそう。あと一部のストラクチャは表示すらされていない。Bveと全く同じ描画ができるようにして</p></div>
+        <div class="prompt"><span class="meta">12/03 23:08・親</span><p>いずれ路線データをgithub pagesなどで公開したい。webページのドラフトを作って</p></div>
+        <div class="prompt"><span class="meta">12/03 23:34・親</span><p>製作についてはClaudeを活用したことがより分かるように、Claudeの機能やエージェントの構成、プロンプトの履歴を残しておこう(長くなるはずなので抜粋でも可)</p></div>
+      </div>
+    </details>
+    <p class="note">依頼文は抜粋です。</p>
+  </section>
+
+  <section id="history">
+    <h2>更新履歴</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>日付</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>2013〜2017 年</td><td>最初の版を制作（557S・9755M）</td></tr>
+          <tr><td>2026 年 11 月</td><td>作り直しを開始（マップの整理、公開データからの沿線の自動生成、架線柱）</td></tr>
+          <tr><td>2026 年 12 月</td><td>作業を 6 つのセッションに分担。取材チェックリスト、点群ビューワー、配布ページを公開</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>連絡先</h2>
+    <p>不具合の報告や感想は、よこくら（@yokokura_tce217）までどうぞ。</p>
+    <p>制作の記録は、同人誌にまとめる予定です。頒布の予定が決まったら、<a href="../index.html">雪ノ下製作所</a>のページでお知らせします。</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="ページの一覧">
+      <a href="../index.html">雪ノ下製作所</a>
+      <a href="index.html">横須賀線 トップ</a>
+      <a href="download.html">ダウンロード・導入</a>
+      <a href="credits.html">出典・利用条件</a>
+      <a href="about.html">制作について</a>
+    </nav>
+    <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>
+  </div>
+</footer>
+</body>
+</html>

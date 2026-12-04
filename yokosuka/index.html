@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>横須賀線 BVE路線データ</title>
+<meta name="description" content="BVE Trainsim 6 用の路線データ「横須賀線（大船〜逗子）」の配布ページ。現地取材と、PLATEAU・点群などの公開データをもとに制作中。">
+<meta property="og:title" content="横須賀線 BVE路線データ（大船〜逗子）">
+<meta property="og:description" content="BVE Trainsim 6 用の路線データ。現地取材と公開データをもとに制作中。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand-wrap"><a class="crumb" href="../index.html">雪ノ下製作所</a><a class="brand" href="index.html">横須賀線 BVE路線データ</a></div>
+    <nav class="pages" aria-label="ページ">
+      <a href="index.html" aria-current="page">トップ</a>
+      <a href="download.html">ダウンロード・導入</a>
+      <a href="credits.html">出典・利用条件</a>
+      <a href="about.html">制作について</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">BVE Trainsim 6 用 路線データ</p>
+    <h1>横須賀線　大船〜逗子</h1>
+    <p class="lead">
+      大船 → 北鎌倉 → 鎌倉 → 逗子（停車位置の間で約 8.5km）。2020 年ごろの姿を目標に、現地取材の記録と、国土交通省 PLATEAU・神奈川県の航空レーザー測量などの公開データをもとに作っています。
+    </p>
+    <p class="meta-line">制作中（2026 年 12 月時点）｜BVE Trainsim 6｜E217 系｜作者：よこくら（雪ノ下製作所）</p>
+    <div class="cta">
+      <a class="btn" href="download.html">ダウンロード・導入</a>
+    </div>
+  </div>
+
+  <section id="overview">
+    <h2>概要</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th>区間</th><td>大船 → 北鎌倉 → 鎌倉 → 逗子（下り、停車位置の間で約 8.5km）</td></tr>
+          <tr><th>年代の設定</th><td>2020 年ごろ（ホームドアなどが付く前）</td></tr>
+          <tr><th>シナリオ</th><td>
+            557S　佐倉発 久里浜行（E217 系 15 両）<br>
+            9755M　ホリデー快速鎌倉号 南越谷発 鎌倉行（BVE6 への対応を準備中）
+          </td></tr>
+          <tr><th>対応</th><td>BVE Trainsim 6（6.0.7554.619 で確認）</td></tr>
+          <tr><th>動作の目安</th><td>内蔵 GPU のノート PC（Core i7 第 12 世代・メモリ 16GB）で 30fps を目標に調整中</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>特徴</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>現地で記録した線形</h3>
+        <p>曲線標・緩和曲線標・勾配標・キロポストを現地で記録して、線路の形を決めています。マップのキロ程は、実際のキロポストと同じ数字です。</p>
+      </div>
+      <div class="card">
+        <h3>公開データから作った沿線</h3>
+        <p>建物と地形は、国土交通省 PLATEAU（鎌倉市）と神奈川県の 0.5m 地形から作りました。線路から遠くの山の稜線まで見えます。</p>
+      </div>
+      <div class="card">
+        <h3>架線柱の自動配置</h3>
+        <p>曲線の半径と線路の本数から、架線柱の間隔とビームの長さを決めて、全線に立てています。</p>
+      </div>
+      <div class="card">
+        <h3>点群からのストラクチャ</h3>
+        <p>PLATEAU に無い駅の上屋などは、航空レーザーの点群で寸法を測ってモデルを作っています（北鎌倉で試作中）。</p>
+      </div>
+    </div>
+
+    <figure>
+      <img src="img/ofuna_overlay.png" alt="大船付近の航空写真と地形の陰影に、BVE の線路を重ねた図" loading="lazy" width="1006" height="550">
+      <figcaption>大船付近。左は航空写真、右は 0.5m 地形の陰影。赤が BVE の線路、水色が構内のほかの線路。出典：国土交通省 PLATEAU、データ提供：（神奈川県環境農政局緑政部森林再生課）を加工して作成</figcaption>
+    </figure>
+    <figure>
+      <img src="img/kitakamakura_scan.png" alt="北鎌倉駅の上屋の試作モデルと、下絵にした点群" loading="lazy" width="1280" height="360">
+      <figcaption>北鎌倉駅の上屋の試作。左が作ったモデル、右は寸法を測った点群を重ねたもの。データ提供：（神奈川県環境農政局緑政部森林再生課）を加工して作成</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>ほかのページ</h2>
+    <div class="next">
+      <a href="download.html"><strong>ダウンロード・導入</strong><span>必要なデータと、置き方の手順</span></a>
+      <a href="credits.html"><strong>出典・利用条件</strong><span>借用素材、公開データ、参考文献、利用条件</span></a>
+      <a href="about.html"><strong>制作について</strong><span>制作の経緯、更新履歴、連絡先</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="ページの一覧">
+      <a href="../index.html">雪ノ下製作所</a>
+      <a href="index.html">横須賀線 トップ</a>
+      <a href="download.html">ダウンロード・導入</a>
+      <a href="credits.html">出典・利用条件</a>
+      <a href="about.html">制作について</a>
+    </nav>
+    <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>
+  </div>
+</footer>
+</body>
+</html>
