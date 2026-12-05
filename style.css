@@ -284,3 +284,21 @@ body.circle dl.profile dt { color: var(--navy); }
 .footer-links a:hover { text-decoration: underline; }
 .footer-links a:first-child::before { content: "← "; }
 body.circle .footer-links a:first-child::before { content: none; }
+
+/* サークルのページ：リポジトリの一覧 */
+.repos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 10px 0 8px; }
+.repo {
+  display: block; text-decoration: none; color: var(--text); background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px;
+}
+a.repo:hover { border-color: var(--sea, var(--link)); }
+.repo strong { color: var(--navy-deep); font-size: 1rem; overflow-wrap: anywhere; }
+.repo strong a { color: inherit; text-decoration: none; }
+.repo strong a:hover { text-decoration: underline; }
+.repo .lang {
+  margin-left: 8px; font-size: 0.75rem; color: var(--leaf-text, var(--muted));
+  border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; white-space: nowrap;
+}
+.repo p { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; }
+.repo .demo { display: inline-block; margin-top: 8px; font-size: 0.88rem; font-weight: 700; color: var(--link); text-decoration: none; }
+.repo .demo:hover { text-decoration: underline; }

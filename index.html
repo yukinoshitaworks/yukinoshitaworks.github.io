@@ -17,6 +17,7 @@
     <nav class="pages" aria-label="ページ内の目次">
       <a href="#works">作品</a>
       <a href="#books">同人誌</a>
+      <a href="#repos">リポジトリ</a>
       <a href="#about">サークルについて</a>
     </nav>
   </div>
@@ -49,6 +50,49 @@
         <span class="kind">制作中</span>
         <h3>AIと作るBVE路線データ（仮）</h3>
         <p>横須賀線の路線データを、AI（Claude）と相談しながら作り直した記録です。頒布の予定が決まったら、ここでお知らせします。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="repos">
+    <h2>GitHub のリポジトリ</h2>
+    <p class="note">公開しているリポジトリです（<a href="https://github.com/yukinoshitaworks">github.com/yukinoshitaworks</a>）。</p>
+
+    <h3>BVE と実物の機器をつなぐ</h3>
+    <div class="repos">
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_MQTT_IO">
+        <strong>Bve_MQTT_IO</strong><span class="lang">C#</span>
+        <p>BVE Trainsim の走行状態（速度・位置・ノッチ・表示灯など）を MQTT で送り、外から操作もできる BveEX の車両プラグイン。</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_Http_IO">
+        <strong>Bve_Http_IO</strong><span class="lang">C#</span>
+        <p>MQTT のブローカーを使わず、HTTP で車両の状態とハンドル操作をやり取りするブリッジ。</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_Node-RED_Dashboard">
+        <strong>Bve_Node-RED_Dashboard</strong><span class="lang">Node-RED</span>
+        <p>速度・距離程・表示灯をブラウザで見て、力行・制動・レバーサを送れる Node-RED のダッシュボード。</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_MQTT_arduino_opta">
+        <strong>Bve_MQTT_arduino_opta</strong><span class="lang">C++</span>
+        <p>MQTT で受けた ATS-P 表示灯や知らせ灯を、Arduino Opta のリレーで実物のランプに出すファームウェア。</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Direct_cont">
+        <strong>Direct_cont</strong><span class="lang">Arduino</span>
+        <p>実物の直接制御器の指令線を Arduino で読み取り、キー入力にして運転するスケッチ。</p>
+      </a>
+    </div>
+
+    <h3>そのほか</h3>
+    <div class="repos">
+      <div class="repo">
+        <strong><a href="https://github.com/yukinoshitaworks/pendulum-clock">pendulum-clock</a></strong><span class="lang">Python・HTML</span>
+        <p>3D プリンタで作る、おもり式の振り子時計の CAD と、ブラウザで動くシミュレーター。</p>
+        <a class="demo" href="https://yukinoshitaworks.github.io/pendulum-clock/">シミュレーターを開く →</a>
+      </div>
+      <div class="repo">
+        <strong><a href="https://github.com/yukinoshitaworks/inverted-pendulum-lab">inverted-pendulum-lab</a></strong><span class="lang">HTML</span>
+        <p>倒立振子で、PID 制御と強化学習（Q 学習）を見比べられる学習用のアプリ。</p>
+        <a class="demo" href="https://yukinoshitaworks.github.io/inverted-pendulum-lab/">アプリを開く →</a>
       </div>
     </div>
   </section>
