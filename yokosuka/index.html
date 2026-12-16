@@ -17,8 +17,10 @@
     <nav class="pages" aria-label="ページ">
       <a href="index.html" aria-current="page">トップ</a>
       <a href="download.html">ダウンロード・導入</a>
-      <a href="credits.html">出典・利用条件</a>
       <a href="about.html">制作について</a>
+      <a href="record.html">作り方の記録</a>
+      <a href="prompts.html">依頼文</a>
+      <a href="credits.html">出典・利用条件</a>
     </nav>
   </div>
 </header>
@@ -60,22 +62,34 @@
     <div class="grid">
       <div class="card">
         <h3>現地で記録した線形</h3>
-        <p>曲線標・緩和曲線標・勾配標・キロポストを現地で記録して、線路の形を決めています。マップのキロ程は、実際のキロポストと同じ数字です。</p>
+        <p>曲線標・緩和曲線標・勾配標・キロポストを現地で記録して、線路の形を決めています。map.txt のキロ程は、実際のキロポストと同じ数字です。</p>
       </div>
       <div class="card">
         <h3>公開データから作った沿線</h3>
         <p>建物と地形は、国土交通省 PLATEAU（鎌倉市）と神奈川県の 0.5m 地形から作りました。線路から遠くの山の稜線まで見えます。</p>
       </div>
       <div class="card">
-        <h3>架線柱の自動配置</h3>
-        <p>曲線の半径と線路の本数から、架線柱の間隔とビームの長さを決めて、全線に立てています。</p>
+        <h3>実物の位置の架線柱</h3>
+        <p>航空レーザーの点群に写っている柱を拾い、その位置に立てています。江ノ電の柱も同じ点群からです。</p>
       </div>
       <div class="card">
         <h3>点群からのストラクチャ</h3>
         <p>PLATEAU に無い駅の上屋などは、航空レーザーの点群で寸法を測ってモデルを作っています（北鎌倉で試作中）。</p>
       </div>
+      <div class="card">
+        <h3>看板のキロ程の踏切</h3>
+        <p>踏切 24 か所を、現地の看板のキロ程を基準に置いています。斜めの踏切は、渡り板と舗装も斜めです。</p>
+      </div>
+      <div class="card">
+        <h3>若宮大路と鳥居</h3>
+        <p>鎌倉駅の先のガードから、若宮大路と一の鳥居・二の鳥居が見えます。</p>
+      </div>
     </div>
 
+    <figure>
+      <img src="img/torii_bve.jpg" alt="BVE の画面 4 枚。若宮大路の先に、石の一の鳥居と、朱色の二の鳥居が見える" loading="lazy" width="1246" height="936">
+      <figcaption>若宮大路ガードから見た、一の鳥居（上）と二の鳥居（下）。BVE の画面で、右は同じ場所から拡大したもの。建物と地形は、国土交通省 PLATEAU と神奈川県のデータ（データ提供：（神奈川県環境農政局緑政部森林再生課））を加工して作成</figcaption>
+    </figure>
     <figure>
       <img src="img/ofuna_overlay.png" alt="大船付近の航空写真と地形の陰影に、BVE の線路を重ねた図" loading="lazy" width="1006" height="550">
       <figcaption>大船付近。左は航空写真、右は 0.5m 地形の陰影。赤が BVE の線路、水色が構内のほかの線路。出典：国土交通省 PLATEAU、データ提供：（神奈川県環境農政局緑政部森林再生課）を加工して作成</figcaption>
@@ -91,7 +105,9 @@
     <div class="next">
       <a href="download.html"><strong>ダウンロード・導入</strong><span>必要なデータと、置き方の手順</span></a>
       <a href="credits.html"><strong>出典・利用条件</strong><span>借用素材、公開データ、参考文献、利用条件</span></a>
-      <a href="about.html"><strong>制作について</strong><span>制作の経緯、更新履歴、連絡先</span></a>
+      <a href="about.html"><strong>制作について</strong><span>制作の経緯、Claude の使い方、更新履歴</span></a>
+      <a href="record.html"><strong>作り方の記録</strong><span>線路・架線柱・踏切・鳥居の決め方</span></a>
+      <a href="prompts.html"><strong>依頼文の記録</strong><span>Claude に送った文面の抜粋</span></a>
     </div>
   </section>
 
@@ -103,8 +119,10 @@
       <a href="../index.html">雪ノ下製作所</a>
       <a href="index.html">横須賀線 トップ</a>
       <a href="download.html">ダウンロード・導入</a>
-      <a href="credits.html">出典・利用条件</a>
       <a href="about.html">制作について</a>
+      <a href="record.html">作り方の記録</a>
+      <a href="prompts.html">依頼文</a>
+      <a href="credits.html">出典・利用条件</a>
     </nav>
     <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>
   </div>

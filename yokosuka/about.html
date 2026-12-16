@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>制作について｜横須賀線 BVE路線データ</title>
-<meta name="description" content="横須賀線（大船〜逗子）BVE路線データの制作の経緯。AI（Claude）の使い方、エージェントの構成、実際に送った依頼文、更新履歴。">
+<meta name="description" content="横須賀線（大船〜逗子）BVE路線データの制作の経緯。AI（Claude）の使い方、エージェントの構成、作業の概要、更新履歴。">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -14,8 +14,10 @@
     <nav class="pages" aria-label="ページ">
       <a href="index.html">トップ</a>
       <a href="download.html">ダウンロード・導入</a>
-      <a href="credits.html">出典・利用条件</a>
       <a href="about.html" aria-current="page">制作について</a>
+      <a href="record.html">作り方の記録</a>
+      <a href="prompts.html">依頼文</a>
+      <a href="credits.html">出典・利用条件</a>
     </nav>
   </div>
 </header>
@@ -31,7 +33,6 @@
     <a href="#claude">Claude の使い方</a>
     <a href="#agents">エージェントの構成</a>
     <a href="#log">作業の概要</a>
-    <a href="#prompts">依頼文の記録</a>
     <a href="#history">更新履歴</a>
     <a href="#contact">連絡先</a>
   </nav>
@@ -45,12 +46,16 @@
       2026 年 11 月、Anthropic の AI「Claude」に手伝ってもらって作り直しを始めました。私が書いたのは日本語の依頼文だけで、map.txt の整理、公開データを読み込むプログラム、建物・地形・架線柱の自動生成、確認用のページは、Claude が書きました。
     </p>
     <div class="stats">
-      <div><strong>約 300 回</strong><span>送った依頼文（11 月 29 日から）</span></div>
-      <div><strong>約 200 回</strong><span>記録した変更（git のコミット）</span></div>
-      <div><strong>約 1 万行</strong><span>Claude が書いた道具の Python（線路の検討用の計算は別）</span></div>
+      <div><strong>約 370 回</strong><span>送った依頼文（11 月 29 日から）</span></div>
+      <div><strong>約 280 回</strong><span>記録した変更（git のコミット）</span></div>
+      <div><strong>約 1 万 2 千行</strong><span>Claude が書いた道具の Python（線路の検討用の計算は別）</span></div>
       <div><strong>6 つ</strong><span>同時に動かした Claude のセッション</span></div>
     </div>
-    <p class="note">数は 2026 年 12 月 13 日時点です。</p>
+    <div class="next">
+      <a href="record.html"><strong>作り方の記録</strong><span>取材チェックリスト、線路、架線柱、踏切、鳥居を、何を見てどう決めたか</span></a>
+      <a href="prompts.html"><strong>依頼文の記録</strong><span>Claude に実際に送った文面の抜粋</span></a>
+    </div>
+    <p class="note">数は 2026 年 12 月 16 日時点です。</p>
   </section>
 
   <section id="claude">
@@ -75,7 +80,7 @@
       </div>
       <div class="card">
         <h3>Artifact（ページ）</h3>
-        <p>取材チェックリスト（スマホで現地の値や写真を記録）、線形の直す前と後の比較、点群ビューワーを、ブラウザで開けるページとして作りました。</p>
+        <p>取材チェックリスト（スマホで現地の値や写真を記録）、線形の直す前と後の比較、点群ビューワーを、ブラウザで開けるページとして作りました（<a href="record.html#checklist">チェックリストの中身</a>）。</p>
       </div>
       <div class="card">
         <h3>Blender をスクリプトで動かす</h3>
@@ -127,7 +132,7 @@
 
   <section id="log">
     <h2>作業の概要（12 月 3 日から）</h2>
-    <p>配布ページのドラフトを作った 12 月 3 日から 14 日までに進めたことです。</p>
+    <p>配布ページのドラフトを作った 12 月 3 日から 16 日までに進めたことです。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>日付</th><th>進めたこと</th></tr></thead>
@@ -139,7 +144,9 @@
           <tr><td>12/9〜11</td><td><strong>北鎌倉〜鎌倉をもう一度取材。</strong>鎌倉の手前の下り線の右 R420 と、その先の曲線・勾配を直す。並ぶ上り線の右 R390 は、標の値の組み合わせを何通りも試したうえで保留にする</td></tr>
           <tr><td>12/12</td><td><strong>扇ガ谷トンネルの前後の上り線を引き直す。</strong>線路の値が、現地で確かめた物か、航空写真からの推定かを分けた対照表を作る。点群ビューワーで、点群の傾きも直せるようにする</td></tr>
           <tr><td>12/13</td><td><strong>鎌倉の構内と、大船の立体交差の上り線を引き直す。</strong>大船は取材の 33‰・25‰ の勾配と、車両センターへの入出区線も入れる。新しい線路に合わせて地面と建物を作り直し、最大 13.5m あった地面の継ぎ目の段差を直す。点群ビューワーでは、航空写真を貼った地形を初めから表示する</td></tr>
-          <tr><td>12/14</td><td><strong>大船〜名越トンネルの配線を、航空写真のレールに合わせる。</strong>大船の 6・7 番線と渡り線を、半径と緩和曲線を決めてから引き直し、南の電留線も足す。鎌倉〜名越は現地の曲線標の値に直し、江ノ電の線路と、若宮大路の道路・鳥居を作る。扇ガ谷トンネルの前後の山をなめらかにし、草木を植える。上りのシナリオに信号機と停車位置を入れる</td></tr>
+          <tr><td>12/14</td><td><strong>大船〜名越トンネルの配線を、航空写真のレールに合わせる。</strong>大船の 6・7 番線と渡り線を、半径と緩和曲線を決めてから引き直し、南の電留線も足す。鎌倉〜名越は現地の曲線標の値に直し、江ノ電の線路と、若宮大路の道路・鳥居を作る。扇ガ谷トンネルの前後の山をなめらかにし、草木を植える。上りのシナリオに信号機と停車位置を入れる。神奈川県の点群を全線の分そろえ、架線柱を 280 本拾い出す</td></tr>
+          <tr><td>12/15</td><td><strong>踏切 24 か所を確かめ、現地の看板のキロ程に合わせる。</strong>斜めの踏切は、渡り板と舗装の形も直す。大船の上り本線の初めの曲線を右 R400 に引き直す。上りのシナリオに、大船の東海道線の線路を入れる。取材チェックリストの 3 つのタブを 1 つにまとめる</td></tr>
+          <tr><td>12/16</td><td><strong>架線柱を点群の位置に立て直し、江ノ電にも専用の柱を立てる。</strong>0 キロポストを 46k520 に、北鎌倉の先の右 R400 を新しい標の位置に直し、全線の地形と建物を作り直す。踏切を目印にして、地図を前後の向きにも合わせる。航空写真からの曲線の読み取りを、全部の曲線でやり直す。上りのシナリオで、下り線の線路が 3k015〜6k237 で消えていたのを直す</td></tr>
         </tbody>
       </table>
     </div>
@@ -177,129 +184,22 @@
       <img src="img/wakamiya_torii.jpg" alt="若宮大路の道路と、一の鳥居、二の鳥居のモデル" loading="lazy" width="1200" height="782">
       <figcaption>若宮大路（上）、一の鳥居（左下）、二の鳥居（右下）。確認用のビューワーの画面で、BVE での見え方ではありません。建物と地形は、国土交通省 PLATEAU と神奈川県のデータ（データ提供：（神奈川県環境農政局緑政部森林再生課））を加工して作成</figcaption>
     </figure>
+    <h3>12 月 15〜16 日に進めたこと</h3>
+    <p>踏切と架線柱を、実物の位置に合わせました。踏切は現地の看板のキロ程、架線柱は航空レーザーの点群が根拠です。くわしい作り方は「<a href="record.html">作り方の記録</a>」にまとめました。</p>
+    <figure>
+      <img src="img/crossings_bve.jpg" alt="BVE の画面 4 枚。斜めの道路が線路を横切る踏切と、その前後の架線柱" loading="lazy" width="1246" height="936">
+      <figcaption>左上から、第三鎌倉道、小町、大町、久木の踏切（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
     <h3>まだ残っていること</h3>
     <ul>
-      <li><strong>地形：</strong>名越トンネルの前後には、岩と草のまだら模様が残っています。扇ガ谷ガードと若宮大路ガードの桁は、まだ作っていません。</li>
-      <li><strong>架線柱：</strong>直した線路には、まだ合わせていません。柱を 1 本ずつ確かめてから立て直します。</li>
-      <li><strong>根拠の無い値：</strong>対照表にある線路の値 301 個のうち、現地で確かめた物は 106 個です。116 個は根拠の記録が無く、これから確かめます（12 月 14 日時点）。</li>
-      <li><strong>上り線の橋：</strong>大船で入出区線をまたぐ橋は、まだ作っていません。</li>
-      <li><strong>動作の確認：</strong>直した後の全線の通し運転と、ノート PC での軽さの確認は、これからです。</li>
+      <li><strong>線路：</strong>北鎌倉の手前の R520 と、扇ガ谷トンネルの先の左右の R420 は、標の値と航空写真が 2〜3° 合いません。逗子の手前から先は、まだ取材していません。</li>
+      <li><strong>根拠の無い値：</strong>対照表にある線路の値 311 個のうち、現地で確かめた物は 107 個です。108 個は根拠の記録が無く、これから確かめます（12 月 16 日時点）。</li>
+      <li><strong>架線柱：</strong>位置は合わせました。ビームの形は、まだ実物に合わせていません。</li>
+      <li><strong>橋と駅：</strong>大船で入出区線をまたぐ橋、扇ガ谷ガードと若宮大路ガードの桁、ホームの上屋は、まだ作っていません。</li>
+      <li><strong>動作の確認：</strong>今の版での全線の通し運転と、ノート PC での軽さの確認は、これからです。</li>
     </ul>
   </section>
 
-  <section id="prompts">
-    <h2>依頼文の記録（抜粋）</h2>
-    <p>実際に Claude に送った依頼文を、時間の順に抜粋します。文面は送ったままです（パソコンのフォルダ名は「…」で省き、座標の数値と、ほかの方の投稿・コメントは載せていません）。日時は日本時間です。</p>
-
-    <h3>11 月 29 日〜30 日　読み込みと全線の自動生成</h3>
-    <div class="prompts">
-      <div class="prompt"><span class="meta">11/29 21:56・親</span><p>Bveの路線データを製作したい。まずは従来製作していたデータ（<code>…\横須賀線</code>）を読み込んで理解してほしい</p></div>
-      <div class="prompt"><span class="meta">11/29 22:04・親</span><p>横須賀線の今の区間を完成させる。まずは路線ファイルのリファクタリングをする。Uchibo20を参考に、路線ファイルの記述を改めて、各駅や区間ごとに分割して保守性を高めてほしい。（中略）参照可能なストラクチャデータがあるか検討してほしい</p></div>
-      <div class="prompt"><span class="meta">11/29 22:09・親</span><p>並行して、360度カメラや点群データが手元にあるので、バイブコーディングによるストラクチャデータと路線ファイルの自動生成について検討してほしい。（中略）まずは実装の要件と方針をまとめて</p></div>
-      <div class="prompt"><span class="meta">11/29 22:46・自動生成</span><p>qiitaの手法はそのまま使えなかったとしても、最後に.xを出せればいいからそれまでのプロセスは参考になると思う（中略）公開予定なので、他作者のデータを無断で自分のフォルダにコピーしたり、ブログやgooglemapの写真ををテクスチャとしては使用しないで。必要なら追加で現地取材に行くので、必要な画像をリストアップして。</p></div>
-      <div class="prompt"><span class="meta">11/29 23:22・自動生成</span><p>この PC の BVE6 で読み込み確認して</p></div>
-      <div class="prompt"><span class="meta">11/30 03:24・自動生成</span><p>全線に広げよう</p></div>
-      <div class="prompt"><span class="meta">11/30 03:49・自動生成</span><p>木が線路を支障しているのはおかしい。大船構内に木はほとんどない　草が多少生えてるくらい</p></div>
-      <div class="prompt"><span class="meta">11/30 07:51・親</span><p>ひとまず557Sは動作確認した。続けよう</p></div>
-      <div class="prompt"><span class="meta">11/30 16:43・自動生成</span><p>上り線は車両センターへの入出庫の線を跨ぐために２つ橋がある。一旦橋は無視して軌道を敷いてみて。それから、逗子→大船の上り線のシナリオも作りたい。上り線のデータのドラフトを作ってみて</p></div>
-    </div>
-
-    <h3>12 月 1 日　取材の準備と、作業の分担</h3>
-    <div class="prompts">
-      <div class="prompt"><span class="meta">12/01 12:40・自動生成</span><p>取材チェックリストありがとう。表形式にして、行にキロ程、列に上り線と下り線の曲線勾配、確認事項という形にして、備考欄と写真の添付ができるようにして</p></div>
-      <div class="prompt"><span class="meta">12/01 14:13・自動生成</span><p>まだPLATEAUの精度が悪い気がする。点群データを使っての評価に切り替えよう</p></div>
-      <div class="prompt"><span class="meta">12/01 17:08・自動生成</span><p>bveの緩和曲線がサイン半波長の頃に作ったけど、実物は三次放物線なので、それが効いているかも。他線の緩和曲線もサイン半波長で計算しているので、三次放物線で直してみて</p></div>
-      <div class="prompt"><span class="meta">12/01 17:18・自動生成</span><p>自線の線形はそのままで、他線の配置をPLATEAU準拠と三次放物線の緩和曲線で直してみて。（中略）直す前に一旦結果を報告して。それで判断する</p></div>
-      <div class="prompt"><span class="meta">12/01 20:50・親</span><p>このチャットを複数のサブエージェントに分けよう<br>・線形の推定(今動いているやつ)<br>・PLATEAUのモデルによる建物と地形のモデル化<br>・3DGSや点群データを用いたストラクチャの作成と配置<br>・上り線の生成<br>・シナリオ全体の確認と調整の検討</p></div>
-      <div class="prompt"><span class="meta">12/01 23:39・PLATEAU</span><p>建物は窓が規則的過ぎて不自然。取材で写真を撮るから今はそのままにしておいて。（中略）1k450付近で沿線の左側の家の屋根が飛び出て支障してる。実際は線路わきに幅３mくらいの道路があるので、それも考慮して屋根を直して。</p></div>
-      <div class="prompt"><span class="meta">12/01 23:43・線形</span><p>鎌倉構内のR1000、緩和曲線、R750は取材済み、これは固定して再度検討してみて。一般的にTCL＝５は非常に小さい</p></div>
-    </div>
-
-    <details>
-      <summary>12 月 2 日〜3 日（続きを開く）</summary>
-      <div class="prompts">
-        <div class="prompt"><span class="meta">12/02 01:43・全体確認</span><p>bveの路線データと計測した点群/3DGSを重ねて表示できるビューワーをあらかじめ作っておいてほしい<br>点群はマウスやキーボード操作で移動や回転で手動で位置合わせする他、RANSACやICPで自動位置合わせできるとよい<br>mapファイルを編集すると瞬時にビューワーに反映できるとベスト</p></div>
-        <div class="prompt"><span class="meta">12/02 01:55・親</span><p>ところで、数値解析の分野ではV&amp;Vという概念がある。（中略）路線データと現実のギャップについて、V&amp;Vの観点からどう考えるべき？</p></div>
-        <div class="prompt"><span class="meta">12/02 07:42・線形</span><p>名越トンネルの坑口付近は上下共に立ち入りができない。長さが384mは標識から確定済み。R600と CCL、TCLは推定値。坑口の位置と上り線の位置も推定なので直していい。もっともフィットする値を推定して</p></div>
-        <div class="prompt"><span class="meta">12/02 07:59・線形</span><p>複心曲線は現地取材するので今はそのままで。名越トンネル付近をR500 TCL90の案で直そう。上り線の名越トンネル付近の位置も上り線のエージェントに作り直させて</p></div>
-        <div class="prompt"><span class="meta">12/02 08:06・線形</span><p>僕がこれまでに現地取材ができないところの線形の修正をかけたところのbefore/afterを平面図で比較したい。図を出して親のエージェントに報告しておいて</p></div>
-        <div class="prompt"><span class="meta">12/02 16:52・3DGS</span><p>このビューワーはHTMLで誰でも使えるようにならないかな？</p></div>
-        <div class="prompt"><span class="meta">12/02 20:05・親</span><p>忘れないように出典は都度書き足そう</p></div>
-        <div class="prompt"><span class="meta">12/02 20:21・線形</span><p>元の 2k976 に戻そう<br>取材で次の勾配変化点を探すしか無さそう</p></div>
-        <div class="prompt"><span class="meta">12/02 20:31・線形</span><p>artifactの取材の要点はキロ程の順番で並べ替えて。現地取材は徒歩で行うので基本的に往復が少なくなるようにする</p></div>
-        <div class="prompt"><span class="meta">12/03 00:26・3DGS</span><p>htmlだけど、自軌道も他軌道もギザギザでカントも表現出来ていなさそう。あと一部のストラクチャは表示すらされていない。Bveと全く同じ描画ができるようにして</p></div>
-        <div class="prompt"><span class="meta">12/03 23:08・親</span><p>いずれ路線データをgithub pagesなどで公開したい。webページのドラフトを作って</p></div>
-        <div class="prompt"><span class="meta">12/03 23:34・親</span><p>製作についてはClaudeを活用したことがより分かるように、Claudeの機能やエージェントの構成、プロンプトの履歴を残しておこう(長くなるはずなので抜粋でも可)</p></div>
-      </div>
-    </details>
-    <details>
-      <summary>12 月 3 日夜〜6 日　ページの公開と、現地取材（続きを開く）</summary>
-      <div class="prompts">
-        <div class="prompt"><span class="meta">12/03 23:52・線形</span><p>（中略）平面図は公共座標系→平面直角座標系に文字を変えて、その向きのままで差をスライドバーなどで強調表示できるようにして（中略）回転中心が選択しにくいので、画面のクリックで座標で回転中心を選択できるようにして</p></div>
-        <div class="prompt"><span class="meta">12/03 23:58・親</span><p>朱色はいらないかも。深緑と黄緑と青でまとめてみよう<br>横須賀線のページから雪ノ下製作所のページに戻りにくい。ページの末尾に各ページへのリンクを付けよう</p></div>
-        <div class="prompt"><span class="meta">12/04 00:10・3DGS</span><p>（中略）現地取材で360度動画を撮ってくる。<br>spirula studioで点群を出して、blenderなどでモデリングしてbveで使用可能な.xを出せるか検討して</p></div>
-        <div class="prompt"><span class="meta">12/04 21:40・親</span><p>やっぱり2016年ごろにしよう</p></div>
-        <div class="prompt"><span class="meta">12/05 23:49・線形</span><p>ひとまず大船～鎌倉で取材してチェックリストを埋めた。確認して</p></div>
-        <div class="prompt"><span class="meta">12/06 00:11・線形</span><p>左のr420とr320も確度は高い。PLATEAUやGoogleマップの誤差という可能性もあり得ると思うけどどう？</p></div>
-        <div class="prompt"><span class="meta">12/06 00:44・線形</span><p>左R420は黄色線とは絶対に合わないよ。あくまで模式的な線であることを理解して。（中略）</p></div>
-        <div class="prompt"><span class="meta">12/06 09:13・線形</span><p>前の黄色い線みたいなことが起こらないようにしたい。線形の推定精度を上げるために、航空写真のコントラストを上げたり、PLATEAUの点群データを加工したりして上下線別に線形を推定できるか、まず方針を考えて</p></div>
-        <div class="prompt"><span class="meta">12/06 23:47・線形</span><p>横須賀線の線形データが乗っている文献が他にないか探してみて</p></div>
-      </div>
-    </details>
-    <details>
-      <summary>12 月 7 日　キロ程の直しと、航空写真との比べ（続きを開く）</summary>
-      <div class="prompts">
-        <div class="prompt"><span class="meta">12/07 00:39・線形</span><p>（中略）チェックリストの記録は要約せずにそのまま表示して。鎌倉の記録をどうやって入れたか忘れてしまう</p></div>
-        <div class="prompt"><span class="meta">12/07 00:50・線形</span><p>東京からのキロ程を入れたので仮の353mのキロ程はいらない。<br>全線を実際に表記されているキロ程で記述するようにして</p></div>
-        <div class="prompt"><span class="meta">12/07 01:37・線形</span><p>（中略）この距離にしては誤差が大きい。できれば±5m以内に収めたい。<br>航空写真やPLATEAUの方に誤差がないか検討してほしい。場合によっては線形に合わせて地図を変形させることも検討して。</p></div>
-        <div class="prompt"><span class="meta">12/07 01:55・線形</span><p>正直なところこれ以上取材で曲線標通りの値を入れたとしても線形を修正しても重なる見込みがない</p></div>
-        <div class="prompt"><span class="meta">12/07 09:18・線形</span><p>航空写真の縮尺に誤差はない？<br>それから、航空写真でより納得感のある評価指標が欲しい</p></div>
-        <div class="prompt"><span class="meta">12/07 12:26・線形</span><p>最後は自分で判断したい。<br>航空写真の0k160〜0k540付近の航空写真の下り線に法線を引いて、その法線が交差するかどうかでBCCと CCLを判断できるようにして</p></div>
-        <div class="prompt"><span class="meta">12/07 12:40・線形</span><p>今なぞっているのは隣のR305の線路<br>R320には電車がいる</p></div>
-        <div class="prompt"><span class="meta">12/07 14:33・線形</span><p>この図すごい参考になる。<br>判断は一旦保留で、他の下り線のカーブでも作って</p></div>
-        <div class="prompt"><span class="meta">12/07 18:53・線形</span><p>R520とR420はなんでこんなにズレてるんだろう。結果を考察して</p></div>
-        <div class="prompt"><span class="meta">12/07 19:19・線形</span><p>3k4と3k7ってなに？キロ程は正確に表示して</p></div>
-        <div class="prompt"><span class="meta">12/07 19:41・3DGS</span><p>これまで添付した文献を総合して、点群や3DGS、写真からフォトリアルなストラクチャを制作する方針を考えて</p></div>
-        <div class="prompt"><span class="meta">12/07 23:40・線形</span><p>曲線標はBCC、ECCに、逓減標はBTC,ETCに連動して配置させて</p></div>
-        <div class="prompt"><span class="meta">12/07 23:54・線形</span><p>分岐器がある関係でETCは0k510~0k520にしかならない。変えるとしたらBTCを0k160くらいにするしかない。TCL65でどこまでいけそう？</p></div>
-      </div>
-    </details>
-    <details>
-      <summary>12 月 8 日〜12 日　下り線と上り線の引き直し（続きを開く）</summary>
-      <div class="prompts">
-        <div class="prompt"><span class="meta">12/08 13:16・線形</span><p>航空写真の法線について、大船構内の上り線、扇ヶ谷トンネルの前後の上り線、鎌倉構内の上下線も作って。（中略）表示項目が増えてきたので、曲線、勾配、信号と地上子をチェックボックスの入り切りで表示をオンオフできるようにして</p></div>
-        <div class="prompt"><span class="meta">12/08 19:03・親</span><p>bveの路線データ制作に有用なskillsやエージェント、MCPがないか、3DやCAD、建設関連の情報を調べて欲しい</p></div>
-        <div class="prompt"><span class="meta">12/09 12:12・線形</span><p>緩和曲線をサイン半波長にしたら航空写真とよりフィットするか検討して。まずは任意のカーブから一つ選んで試して</p></div>
-        <div class="prompt"><span class="meta">12/09 18:14・線形</span><p>北鎌倉鎌倉間を改めて取材した。<br>この数値とmap.txtを比較してみて</p></div>
-        <div class="prompt"><span class="meta">12/09 22:41・線形</span><p>下りはBTC 3k714・BCC 3k794・ECC 3k973・ETC 4k053（R420、TCL 80・CCL 179）<br>勾配の変化点は3k950にしよう　勾配は合ってる（中略）まず下り線と下り1番線を直したらどう変わるか確認して</p></div>
-        <div class="prompt"><span class="meta">12/10 00:14・線形</span><p>上り線の3k970付近で視認不能な曲線標を確認した。複心曲線の可能性はある？</p></div>
-        <div class="prompt"><span class="meta">12/10 00:40・線形</span><p>下り線R420　BTC3k704 BCC3k794 ECC 3k964 ETC4k054<br>上り線R390　BTC3k714 BCC3k799 ECC 3k974 ETC4k059<br>これならどう？</p></div>
-        <div class="prompt"><span class="meta">12/11 21:24・線形</span><p>そしたら上りのR390は一旦保留にして、扇ヶ谷を出てすぐの上りのR420と鎌倉構内の4k100以降の配線を修正しよう。<br>まず案を提示して</p></div>
-        <div class="prompt"><span class="meta">12/12 23:04・3DGS</span><p>htmlのビューワーについて、点群のロールやピッチ角も調節できるようにするのと、map.txtの地面にICPでマッチするように機能を追加して。点群の中央に3DCADのように球体と→上のマークを追加して。<br>移動は大きく移動させたい時と微調整させたい時の両方使いやすい仕様にして。</p></div>
-        <div class="prompt"><span class="meta">12/12 23:06・親</span><p>平面図と線形、点群のビューワーについて、GISとかなり近いことしていると思う。<br>QGISとかを使った方がいい？</p></div>
-        <div class="prompt"><span class="meta">12/12 23:11・線形</span><p>（中略）写真を見ると線路と森の縁の部分を線路と誤認識してる。既存の法面のストラクチャはいったん無視して、トンネル出てすぐの曲線とトンネル内の曲線を再検討して</p></div>
-        <div class="prompt"><span class="meta">12/12 23:23・線形</span><p>（中略）編集が煩雑になってきたので、線形の各値に対して、「現地確認済み」「一部航空写真から推定」「すべて航空写真から推定」が分かる対照表を作ろう</p></div>
-        <div class="prompt"><span class="meta">12/12 23:24・親</span><p>PLATEAUで地面を作った割には穴があったり完成度が低い。もっとリアルにするには？</p></div>
-      </div>
-    </details>
-    <details>
-      <summary>12 月 13 日　鎌倉と大船の構内、地面の作り直し（続きを開く）</summary>
-      <div class="prompts">
-        <div class="prompt"><span class="meta">12/13 08:08・線形</span><p>上り本線のR720とR850の曲線標、上り1番線の曲線標の値をすべて守った上で誤差を±1mまで許容したらどうなる？</p></div>
-        <div class="prompt"><span class="meta">12/13 08:30・線形</span><p>標識の値はそのままで、位置を±3mまで微調整してもいい。（中略）</p></div>
-        <div class="prompt"><span class="meta">12/13 09:24・線形</span><p>航空写真で下り線の曲がる角度は何度？</p></div>
-        <div class="prompt"><span class="meta">12/13 10:12・線形</span><p>上り線のBTC、BCC,ECC,ETCだけど、列車の進む向きとは逆に起点(大船)からのキロ程で読む。以後気を付けて。<br>上り本線でカントが付いていないところに適切なカントを付けて。ただし鎌倉上り線はホームとの段差やCCLの観点からC=25程度にして</p></div>
-        <div class="prompt"><span class="meta">12/13 12:46・3DGS</span><p>mapと点群のビューワーで、地面が最初のグリーンマットになっていて地形が読み込まれていないように見える。確認して。<br>初期状態で航空写真を地面として表示することはできる？（中略）</p></div>
-        <div class="prompt"><span class="meta">12/13 12:47・線形</span><p>大船上りのR270は小さすぎると思う。R300~400で再検討して</p></div>
-        <div class="prompt"><span class="meta">12/13 18:00・線形</span><p>大船上り本線の線形と線路諸標を写真から視認し、一部の値を推定した。以下の通り（中略）これを組み込めるか検討して</p></div>
-        <div class="prompt"><span class="meta">12/13 18:25・線形</span><p>（中略）上り線の盛土＋50mくらいまで線路を配置したいので、航空写真から線形を検討して</p></div>
-        <div class="prompt"><span class="meta">12/13 19:01・線形</span><p>（中略）田園踏切の上り本線の高架の部分は車と歩行者でそれぞれトンネルがあるので盛土を切り欠いて</p></div>
-        <div class="prompt"><span class="meta">12/13 19:02・線形</span><p>それから、大船の停車位置から0k600付近で交差する湘南モノレールも模擬したい。<br>ストラクチャは後で製作するとして、まずは線形と高架の高さを検討して</p></div>
-        <div class="prompt"><span class="meta">12/13 19:13・親</span><p>github pagesの12/3日以降のプロンプトや作業概要を更新しておいて</p></div>
-      </div>
-    </details>
-    <p class="note">依頼文は抜粋です。BTC・BCC・ECC・ETC は、曲線の始まりの緩和曲線の起点、円の始まり、円の終わり、緩和曲線の終点です。TCL は緩和曲線の長さ、CCL は円の部分の長さを指します。</p>
-  </section>
 
   <section id="history">
     <h2>更新履歴</h2>
@@ -309,7 +209,7 @@
         <tbody>
           <tr><td>2013〜2017 年</td><td>最初の版を制作（557S・9755M）</td></tr>
           <tr><td>2026 年 11 月</td><td>作り直しを開始（map.txt の整理、公開データからの沿線の自動生成、架線柱）</td></tr>
-          <tr><td>2026 年 12 月</td><td>作業を 6 つのセッションに分担。取材チェックリスト、点群ビューワー、配布ページを作る。現地取材（12/5・6・9）の値で、下り線と上り線の形を直す（<a href="#log">くわしい概要</a>）</td></tr>
+          <tr><td>2026 年 12 月</td><td>作業を 6 つのセッションに分担。取材チェックリスト、点群ビューワー、配布ページを作る。現地取材（12/5・6・9）の値で、下り線と上り線の形を直す。踏切を看板のキロ程に、架線柱を点群の位置に合わせる（<a href="#log">くわしい概要</a>）</td></tr>
         </tbody>
       </table>
     </div>
@@ -328,8 +228,10 @@
       <a href="../index.html">雪ノ下製作所</a>
       <a href="index.html">横須賀線 トップ</a>
       <a href="download.html">ダウンロード・導入</a>
-      <a href="credits.html">出典・利用条件</a>
       <a href="about.html">制作について</a>
+      <a href="record.html">作り方の記録</a>
+      <a href="prompts.html">依頼文</a>
+      <a href="credits.html">出典・利用条件</a>
     </nav>
     <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>
   </div>
