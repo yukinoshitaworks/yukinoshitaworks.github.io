@@ -25,7 +25,7 @@
 <main class="wrap">
   <div class="page-title">
     <h1>依頼文の記録</h1>
-    <p>2026 年 11 月 29 日から 12 月 16 日までに Claude へ送った依頼文は、約 370 件です。その中から 126 件を、時間の順に抜粋しました。</p>
+    <p>2026 年 11 月 29 日から 12 月 23 日までに Claude へ送った依頼文は、約 470 件です。その中から 163 件を、時間の順に抜粋しました。</p>
   </div>
 
   <section id="prompts">
@@ -217,6 +217,58 @@
         <div class="prompt"><span class="meta">12/16 09:34・線形</span><p>他の曲線でも新しい手法で引き直したら精度評価が変わらないかな？</p></div>
         <div class="prompt"><span class="meta">12/16 09:35・親</span><p>扇ヶ谷に置いてある上下線間の法面のストラクチャは撤去しよう</p></div>
         <div class="prompt"><span class="meta">12/16 09:37・親</span><p>適宜コミットして、ホームページも更新しよう。<br>artifactでやっていること、他軌道や架線柱、踏切、鳥居の配置、プロンプトの履歴など、残すべきことが多いと思う</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>12 月 16 日続き　大船の景色、建築限界、線路の自作（続きを開く）</summary>
+      <div class="prompts">
+        <div class="prompt"><span class="meta">12/16 10:55・線形</span><p>R520は曲線標を確認したけど歩測の誤差がありそう。<br>BCC1k554 ECC1k694ならCCL変えずに行けると思う</p></div>
+        <div class="prompt"><span class="meta">12/16 11:08・線形</span><p>ここの曲線標はRもTCLもCCLも現地ではっきり確認できた。Googleマップの距離計測も合ってる。<br>原因が何かはっきりさせたい</p></div>
+        <div class="prompt"><span class="meta">12/16 11:18・線形</span><p>R520で位置だけ直して</p></div>
+        <div class="prompt"><span class="meta">12/16 11:21・上り</span><p>浮いてる木は直そう。透過テクスチャの抜けが発生しないよう以後の作業ルールを加えて。<br>名越トンネルの上り線がS字にカーブしてない？確認して直線に直して。<br>地面のテクスチャが茶糸と緑色のパッチワークのようになっているのはリアリティがないので、そういう場所は緑に統一しよう</p></div>
+        <div class="prompt"><span class="meta">12/16 11:56・親</span><p>大船観音と周りの丘、手前の柏尾川と橋を作ろう。<br>若宮大路の道路は通りが悪い。直線た滑らかなカーブで実物に忠実にモデル化して。<br>他の沿線道路も高さや通りを滑らかにして。</p></div>
+        <div class="prompt"><span class="meta">12/16 13:56・親</span><p>湘南モノレールの高架とその近くの歩道橋、道路橋もモデル化してみて</p></div>
+        <div class="prompt"><span class="meta">12/16 15:16・親</span><p>架線柱が線路に干渉しているように見えるのと、建て替えの関係で5m以内に連続している場合は消して。<br>大船の南部の留置線やトンネルの出入りのところで架線柱の間隔が広すぎるところがある。確認して、必要があれば直して</p></div>
+        <div class="prompt"><span class="meta">12/16 18:34・親</span><p>https://bunken.rtri.or.jp/doc/fileDown.jsp?RairacID=0001003409<br>この資料の図9の建築限界をBveでもチェックしよう。<br>半透明で青色の長さ1mのストラクチャを作って、それをmap.txt/点群ビューワーで自軌道と他軌道上で走らせて干渉確認ができるようにしよう。<br>あるいは、プログラム上に寸法と形状を記録して、MCP経由でシナリオを点検してもいいかもしれない</p></div>
+        <div class="prompt"><span class="meta">12/16 19:31・線形</span><p>沿線から確認可能な1k100まで764mだった。少なくともそれよりは前</p></div>
+        <div class="prompt"><span class="meta">12/16 19:36・3DGS</span><p>0k250付近の家のストラクチャは実際は変電施設。画像を参考に直して。奥の詰め所も画像を参考にきれいなテクスチャを作って張り替えて</p></div>
+        <div class="prompt"><span class="meta">12/16 20:15・線形</span><p>鎌倉出てすぐのR1300は大昔の取材記録があった。TCL20、CCL25<br>そのあとの曲線はおそらくTCL25、CCL90<br>さらにそのあと、大町踏切と三浦道踏切の間の曲線標はCCL191、TCL20<br>名越踏切で5k755にECCがあって、R920がCCL705、TCL45だった<br>名越トンネル入り口のBTCは6k085で勾配表もその近く。曲線標は確認できなかった<br>新宿踏切付近の曲線はCCL280そのあとに続く緩和曲線はTCL35<br>以上の情報をもとに線形を再検討して</p></div>
+        <div class="prompt"><span class="meta">12/16 23:51・3DGS</span><p>画像を参考に軌道のストラクチャを独自に作ろう。今のシナリオになじむような色調と幅、適度なバラストの余盛をモデル化して<br>まずは本線に使う60kgレールで、https://www.jfe-steel.co.jp/products/katakou/catalog/d1j-003.pdf　の8ページの断面を参考に<br>締結装置はhttps://kikakurui.com/e/E1118-2012-01.html　の付図11を参考に<br>閉塞の境界で軌道回路を区切るため、継ぎ目板をモデル化して設置したい<br>継ぎ目版はhttps://kikakurui.com/e/E1116-1994-01.html　のP11を参考に。ただし異種は繋がないので断面は揃えて大丈夫<br>頂点数は現状のモデルと同等以下で、長さは5mにしよう。読み込みが軽くなるなら25m版も作ろう。<br>繰り返しの違和感がないように、テクスチャを微妙に変化させたストラクチャを作って、それらをランダムな順番で配置するようにしよう。</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>12 月 17 日　鎌倉の先の曲線（続きを開く）</summary>
+      <div class="prompts">
+        <div class="prompt"><span class="meta">12/17 00:31・線形</span><p>R500なら？</p></div>
+        <div class="prompt"><span class="meta">12/17 00:33・3DGS</span><p>今まで作ったストラクチャも必要に応じてblenderで詳細にモデル化して</p></div>
+        <div class="prompt"><span class="meta">12/17 00:36・線形</span><p>R390なら？</p></div>
+        <div class="prompt"><span class="meta">12/17 07:58・線形</span><p>乗り心地から言うとR450〜550くらいの感覚なんだけどどうかな？あとやはりTCLが短い</p></div>
+        <div class="prompt"><span class="meta">12/17 08:53・線形</span><p>名越トンネルはR400、TCL90で再検討しよう。<br>鎌倉は、4k630のR750がTCL25でCCL49だった<br>2014年の写真から若宮大路ガードの真ん中あたりに追加の曲線標を発見した。これがR2000のECCだと思われ、ガードの終わりあたりにR750を発見した。<br>4k855付近に上下線共に曲線標があって、上り線側はCCL184.5とあった<br>4k945付近の下り線にR830。4k855のECCと思われる<br>4k965の下り線側にR1000、TCL20、CCL191.2の曲線標<br>2014年の写真から、5k040付近にR850とあった<br>上り線がその後5k050でR1000でTCL10でCCL705で続くと思われる。<br>5k153付近の下り線側にR不明の曲線標あり。これがR1000のECCと推測<br>5k173の下り線側にR不明の曲線標あり。これが名越までのR920のBCCと推測<br>これでスッキリすると思う。検討して</p></div>
+        <div class="prompt"><span class="meta">12/17 09:24・上り</span><p>上り線は若宮大路ガードでほとんど直線で、ガードを過ぎたあたりからTCL50〜90くらいでR850に繋がっているように見えた。検討して</p></div>
+        <div class="prompt"><span class="meta">12/17 10:14・上り</span><p>写真よくみたら#12片開きが合流した後、ガード渡る前からBTCになってそう<br>R850の前になんらかの曲線が入っているかも</p></div>
+        <div class="prompt"><span class="meta">12/17 10:15・線形</span><p>R640ってCCL90のはずだけど？<br>取材の値を変えないで</p></div>
+        <div class="prompt"><span class="meta">12/17 11:19・上り</span><p>指示がないとき以外勝手に曲線を入れないで</p></div>
+        <div class="prompt"><span class="meta">12/17 14:55・上り</span><p>独断と偏見だけど、R750・TCL 40・CCL 119にしよう</p></div>
+        <div class="prompt"><span class="meta">12/17 16:43・上り</span><p>現地ではR720の曲線が同じ場所に向かい合わせで置いてある。全緩和曲線かな？</p></div>
+      </div>
+    </details>
+    <details>
+      <summary>12 月 22 日〜23 日　線路の見た目、北鎌倉のスロープ、分岐器（続きを開く）</summary>
+      <div class="prompts">
+        <div class="prompt"><span class="meta">12/22 11:33・親</span><p>下りシナリオの鎌倉手前の上り線の高さがガタガタ。<br>大船の盛り土や、トンネルの前後など特に指定がない限りは下り線と勾配を揃えて</p></div>
+        <div class="prompt"><span class="meta">12/22 18:21・3DGS</span><p>さらにそれが終わったら北鎌倉下りホームに屋根とスロープを作ろう。写真を参考にして</p></div>
+        <div class="prompt"><span class="meta">12/22 18:47・PLATEAU</span><p>鳥居はこの写真を形の精密化とテクスチャに使って</p></div>
+        <div class="prompt"><span class="meta">12/22 18:51・3DGS</span><p>軌道のストラクチャがまだちらつきがひどい。それから、枕木の規則感が目立ちすぎる。<br>元の写真を参考に、可能な限り自然な見た目にして</p></div>
+        <div class="prompt"><span class="meta">12/22 19:17・3DGS</span><p>今度はバラストがぼやけ過ぎだと思う。写真の特徴と、適度に灰色な色調をよく観察して修正してほしい</p></div>
+        <div class="prompt"><span class="meta">12/22 19:30・上り</span><p>大船南部の一番南側の留置線は本線より１段低く、周辺の住宅と同じくらいの高さ。<br>点群を確認して修正して</p></div>
+        <div class="prompt"><span class="meta">12/22 20:27・3DGS</span><p>江ノ電の線路もPC枕木にしよう<br>それから、図の写真を参考に木枕木の軌道ストラクチャを作ってみて。犬釘のモデル化を検討して</p></div>
+        <div class="prompt"><span class="meta">12/22 20:38・線形</span><p>北鎌倉の停車位置は2013年にスロープの設置に先立って手前にずらされているため、ホームや踏切の位置関係がずれている。<br>ホームの鎌倉寄りを削って、スロープと踏切が滑らかにつながるようにして。<br>大船の停車位置もBTCの約3m手前なのでズレているかも。</p></div>
+        <div class="prompt"><span class="meta">12/22 23:03・3DGS</span><p>鎌倉の上り１番線、下り１番線も草が生えた軌道にしよう。<br>それができたら、分岐器をモデリングして軌道が交差する部分に配置したい。<br>添付の写真をもとにトングレールやクロッシング、機械油による黒い汚れの質感を出しつつ、さっき作った軌道ストラクチャになじむようにしたい<br>寸法はhttps://kikakurui.com/e/E1303-2001-01.html　や　https://kikakurui.com/e/E1304-2001-01.html<br>基本的には#8,10,12片開きとシーサスクロッシングで対応できるけど、逗子駅など曲線部分は現状に合わせて曲線をモデル化したい。<br>分岐器はまず要件を整理して</p></div>
+        <div class="prompt"><span class="meta">12/22 23:07・PLATEAU</span><p>線路際の法面が航空写真とグリーンマットの継ぎはぎだとリアルに見えない。継ぎはぎな箇所はグリーンマットに統一しよう<br>扇ガ谷の上り線の北側の出口の上の部分のグリーンマットのマッピングが雑で斜めに縞模様になっているのはリアルに見えない。直そう</p></div>
+        <div class="prompt"><span class="meta">12/22 23:36・親</span><p>0k540付近の制限解除標識と逓減標の位置が線形修正前のままなので、分岐器と干渉しないように移設しておいて。<br>写真のように閉塞境界のレール継ぎ目板は黄色にして、その直下だけ木枕木にしよう。<br>インピーダンスボンドと軌道回路の配線もモデル化しよう。</p></div>
+        <div class="prompt"><span class="meta">12/23 00:00・3DGS</span><p>逗子のシーサスクロッシングの画像と、米軍池子線の軌道の写真が見つかった。よかったら使って。<br>いい感じなので問題なければ全線の分岐を置き換えよう</p></div>
+        <div class="prompt"><span class="meta">12/23 00:17・線形</span><p>円	範囲	次までの TCL<br>R1000	4k530〜4k605	25<br>R750	4k630〜4k675	0<br>R2000	4k675〜4k705	25<br>R750	4k730〜4k760	45<br>R1300	4k805〜4k830	25<br>R830	4k855〜4k945	20<br>R1000	4k965〜5k155	15<br>R920	5k170〜5k755	45<br>これで修正して</p></div>
+        <div class="prompt"><span class="meta">12/23 00:26・親</span><p>取材チェックリストと公開HP、同人誌のドラフトに前回からの進捗を反映して</p></div>
       </div>
     </details>
   </section>
