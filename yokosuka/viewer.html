@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D ビューワ｜横須賀線 BVE路線データ</title>
+<meta name="description" content="制作中の横須賀線（大船〜逗子）の路線データと、点群のサンプル、自作のストラクチャを、ブラウザの 3D 表示で見られます。">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand-wrap"><a class="crumb" href="../index.html">雪ノ下製作所</a><a class="brand" href="index.html">横須賀線 BVE路線データ</a></div>
+    <nav class="pages" aria-label="ページ">
+      <a href="index.html">トップ</a>
+      <a href="download.html">ダウンロード・導入</a>
+      <a href="viewer.html" aria-current="page">3D ビューワ</a>
+      <a href="figure.html">線路の図</a>
+      <a href="about.html">制作について</a>
+      <a href="record.html">作り方の記録</a>
+      <a href="prompts.html">依頼文</a>
+      <a href="credits.html">出典・利用条件</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-title">
+    <h1>3D ビューワ</h1>
+    <p>制作中の路線（<!--DATE-->2026 年 12 月 25 日<!--/DATE-->の版）と、点群のサンプルを、ブラウザで見られます。</p>
+  </div>
+
+  <div class="v-tabs" role="group" aria-label="見る物">
+    <button type="button" data-mode="route" aria-pressed="true">路線と点群</button>
+    <button type="button" data-mode="part" aria-pressed="false">ストラクチャ</button>
+  </div>
+
+  <div class="v-stage">
+    <canvas id="v-canvas" tabindex="0" aria-label="3D の表示。ドラッグで見回す"></canvas>
+    <p id="v-msg" role="status">読み込み中…</p>
+  </div>
+
+  <div id="v-route" class="v-panel">
+    <div class="v-row v-run">
+      <button type="button" id="v-play" class="v-main" aria-pressed="false">走る</button>
+      <output id="v-kilo" for="v-s">0k000</output>
+      <input type="range" id="v-s" min="5" max="9300" step="1" value="60" aria-label="キロ程">
+    </div>
+    <div class="v-row">
+      <span class="v-seg" role="group" aria-label="線"><button type="button" data-track="下り" aria-pressed="true">下り線</button><button type="button" data-track="上り" aria-pressed="false">上り線</button></span>
+      <span class="v-seg" role="group" aria-label="目の高さ"><button type="button" data-h="2.6" aria-pressed="true">運転台</button><button type="button" data-h="9" aria-pressed="false">高い所</button><button type="button" data-h="45" aria-pressed="false">空から</button></span>
+      <label>速度 <select id="v-speed"><option value="30">30km/h</option><option value="60" selected>60km/h</option><option value="95">95km/h</option><option value="200">早送り</option></select></label>
+      <button type="button" id="v-front">正面を向く</button>
+      <label class="v-chk"><input type="checkbox" id="v-str" checked>路線</label>
+      <label class="v-chk"><input type="checkbox" id="v-pts">点群</label>
+    </div>
+    <div class="v-row"><span class="v-lab">場所</span>
+      <button type="button" data-jump="60">大船の南</button><button type="button" data-jump="2160">北鎌倉</button><button type="button" data-jump="2640">第三鎌倉道踏切</button><button type="button" data-jump="3560">扇ガ谷</button><button type="button" data-jump="4240">鎌倉</button><button type="button" data-jump="4640" data-yaw="1.2">若宮大路</button><button type="button" data-jump="5560">名越</button><button type="button" data-jump="8020">逗子</button>
+    </div>
+    <div class="v-row"><span class="v-lab">点群</span>
+      <button type="button" data-jump="130" data-pts="1">大船の先</button><button type="button" data-jump="2140" data-pts="1">北鎌倉</button><button type="button" data-jump="2371" data-pts="1" data-eye="4.5" data-yaw="-0.75" data-pitch="-0.05">円覚寺の入口</button><button type="button" data-jump="4150" data-pts="1">鎌倉</button><button type="button" data-jump="7930" data-pts="1">逗子の手前</button>
+    </div>
+  </div>
+
+  <div id="v-parts" class="v-panel" hidden>
+    <div class="v-row" id="v-part-list" role="group" aria-label="ストラクチャを選ぶ"></div>
+    <p id="v-part-note" class="note"></p>
+  </div>
+
+  <section id="howto">
+    <h2>使い方</h2>
+    <div class="table-wrap"><table><tbody>
+      <tr><th>見回す</th><td>画面をドラッグ</td></tr>
+      <tr><th>前後に動く</th><td>マウスのホイール、キロ程のつまみ、↑↓キー</td></tr>
+      <tr><th>拡大</th><td>2 本の指で広げる、Ctrl ＋ ホイール、＋−キー</td></tr>
+      <tr><th>点群を重ねる</th><td>「点群」に印を付ける。点群があるのは、上の「点群」の 5 か所だけ</td></tr>
+    </tbody></table></div>
+    <p class="note">場所を動かすと、その付近のデータだけを読み込みます（1 か所で数 MB〜10MB ほど）。全線を見ると約 50MB になります。</p>
+  </section>
+
+  <section id="difference">
+    <h2>BVE の画面との違い</h2>
+    <ul>
+      <li><strong>表示用に軽くした物です。</strong>頂点の位置を丸め、テクスチャを小さくしています。BVE で開けるファイルは入っていません。</li>
+      <li><strong>借りている素材は出していません。</strong>空・草むら・距離標・勾配標は省き、木と信号の柱は簡単な形に置き換えています。</li>
+      <li><strong>標識の一部は出していません。</strong>速度制限や曲線の標などは、元の画像の出どころを確認してから足します。</li>
+      <li><strong>制作中の版です。</strong>位置や形を推定で入れた所があります（<a href="record.html">作り方の記録</a>）。</li>
+    </ul>
+  </section>
+
+  <section id="source">
+    <h2>出典</h2>
+    <ul>
+      <li>建物・地形・地面の写真：国土交通省 PLATEAU ウェブサイトの 3D都市モデル（鎌倉市 2024年度）を加工して作成</li>
+      <li>「円覚寺の入口」の点群：2025 年 11 月に、手持ちのスキャナで歩いて測った自分の点群。5cm ごとに 1 点へ減らしている</li>
+      <li>ほかの点群・地形・高さ：データ提供：（神奈川県環境農政局緑政部森林再生課）　神奈川県 令和3年度 3次元点群（CC BY）を加工して作成</li>
+      <li>県の点群の色：PLATEAU の航空写真（鎌倉市）と、国土地理院 地理院タイルの全国最新写真（逗子市）から付けたもの</li>
+      <li>逗子市の道路：© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）のデータを加工して作成</li>
+    </ul>
+    <p class="note">くわしくは<a href="credits.html">出典・利用条件</a>へ。</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav class="footer-links" aria-label="ページの一覧">
+      <a href="../index.html">雪ノ下製作所</a>
+      <a href="index.html">横須賀線 トップ</a>
+      <a href="download.html">ダウンロード・導入</a>
+      <a href="viewer.html">3D ビューワ</a>
+      <a href="figure.html">線路の図</a>
+      <a href="about.html">制作について</a>
+      <a href="record.html">作り方の記録</a>
+      <a href="prompts.html">依頼文</a>
+      <a href="credits.html">出典・利用条件</a>
+    </nav>
+    <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>
+  </div>
+</footer>
+<script src="viewer.js"></script>
+</body>
+</html>

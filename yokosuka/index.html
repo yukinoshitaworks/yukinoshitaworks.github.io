@@ -17,6 +17,8 @@
     <nav class="pages" aria-label="ページ">
       <a href="index.html" aria-current="page">トップ</a>
       <a href="download.html">ダウンロード・導入</a>
+      <a href="viewer.html">3D ビューワ</a>
+      <a href="figure.html">線路の図</a>
       <a href="about.html">制作について</a>
       <a href="record.html">作り方の記録</a>
       <a href="prompts.html">依頼文</a>
@@ -35,6 +37,7 @@
     </p>
     <p class="meta-line">制作中（2026 年 12 月時点）｜BVE Trainsim 6｜E217 系｜作者：よこくら（雪ノ下製作所）</p>
     <div class="cta">
+      <a class="btn" href="viewer.html">3D ビューワで見る</a>
       <a class="btn" href="download.html">ダウンロード・導入</a>
     </div>
   </div>
@@ -70,7 +73,7 @@
       </div>
       <div class="card">
         <h3>実物の位置の架線柱</h3>
-        <p>航空レーザーの点群に写っている柱を拾い、その位置に立てています。江ノ電の柱も同じ点群からです。</p>
+        <p>航空レーザーの点群に写っている柱を拾い、1 本ずつ位置と高さ、ビームの幅を測って立てています。柱・ビーム・架線・張力装置のモデルは自作です。</p>
       </div>
       <div class="card">
         <h3>自作の線路と分岐器</h3>
@@ -78,18 +81,30 @@
       </div>
       <div class="card">
         <h3>点群と写真からのストラクチャ</h3>
-        <p>北鎌倉の下りホームの上屋とスロープ、大船の湘南モノレールなど、PLATEAU に無い物は、点群で寸法を測って作っています。</p>
+        <p>大船・北鎌倉・鎌倉・逗子のホーム、鎌倉駅の駅舎、湘南モノレールなど、PLATEAU に無い物は、点群で寸法を測り、写真を見て作っています。</p>
       </div>
       <div class="card">
         <h3>看板のキロ程の踏切</h3>
-        <p>踏切 24 か所を、現地の看板のキロ程を基準に置いています。斜めの踏切は、渡り板と舗装も斜めです。</p>
+        <p>踏切 24 か所を、現地の看板のキロ程を基準に置いています。斜めの踏切は、渡り板と舗装も斜めです。写真のある 16 か所には、警報機・遮断機・柵も置きました。</p>
       </div>
       <div class="card">
         <h3>若宮大路と鳥居</h3>
-        <p>鎌倉駅の先のガードから、若宮大路と一の鳥居・二の鳥居が見えます。</p>
+        <p>鎌倉駅の先のガードから、若宮大路と一の鳥居・二の鳥居が見えます。ガードの桁と、滑川の橋と水面も作りました。</p>
+      </div>
+      <div class="card">
+        <h3>信号機と標識</h3>
+        <p>三灯・四灯・五灯・中継の信号機、特殊信号発光器、進路予告表示器、ATS-P の地上子などを自作しました。反対の線の物も、どちらのシナリオからも見えます。</p>
       </div>
     </div>
 
+    <figure>
+      <img src="img/crossing_gate_bve.jpg" alt="BVE の画面 4 枚。黄と黒の警報機、赤い灯、下りた遮断棒" loading="lazy" width="1246" height="877">
+      <figcaption>第一円覚寺踏切の警報機と遮断機（BVE の画面）。草木は BVE飯田保線区様の素材。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
+    <figure>
+      <img src="img/platforms_bve.jpg" alt="BVE の画面 4 枚。上の 2 枚は大船、下の 2 枚は鎌倉のホームと上屋" loading="lazy" width="1246" height="879">
+      <figcaption>大船（上）と鎌倉（下）のホーム（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
     <figure>
       <img src="img/track_joint_bve.jpg" alt="BVE の画面 4 枚。閉塞の境界の黄色い継目板と、その下の木まくらぎ、線路のわきのインピーダンスボンドと黒い電線" loading="lazy" width="1246" height="934">
       <figcaption>閉塞の境界（BVE の画面）。黄色い継目板の下だけが木まくらぎ。線路のわきの箱がインピーダンスボンド。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
@@ -111,6 +126,8 @@
   <section>
     <h2>ほかのページ</h2>
     <div class="next">
+      <a href="viewer.html"><strong>3D ビューワ</strong><span>制作中の路線・点群のサンプル・ストラクチャを、ブラウザで見る</span></a>
+      <a href="figure.html"><strong>線路の図</strong><span>航空写真に重ねた平面図と、縦断面図</span></a>
       <a href="download.html"><strong>ダウンロード・導入</strong><span>必要なデータと、置き方の手順</span></a>
       <a href="credits.html"><strong>出典・利用条件</strong><span>借用素材、公開データ、参考文献、利用条件</span></a>
       <a href="about.html"><strong>制作について</strong><span>制作の経緯、Claude の使い方、更新履歴</span></a>
@@ -127,6 +144,8 @@
       <a href="../index.html">雪ノ下製作所</a>
       <a href="index.html">横須賀線 トップ</a>
       <a href="download.html">ダウンロード・導入</a>
+      <a href="viewer.html">3D ビューワ</a>
+      <a href="figure.html">線路の図</a>
       <a href="about.html">制作について</a>
       <a href="record.html">作り方の記録</a>
       <a href="prompts.html">依頼文</a>

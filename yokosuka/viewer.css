@@ -1,0 +1,33 @@
+/* 3D ビューワのページだけの見た目 */
+.v-tabs { display: flex; gap: 4px; margin-top: 18px; }
+.v-tabs button {
+  font: inherit; font-weight: 700; color: var(--navy); background: var(--soft); cursor: pointer;
+  border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; padding: 8px 18px;
+}
+.v-tabs button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.v-stage { position: relative; background: #bdd4e8; border: 1px solid var(--navy); border-radius: 0 var(--radius) 0 0; overflow: hidden; }
+#v-canvas { display: block; width: 100%; height: min(62vh, 560px); min-height: 300px; touch-action: none; cursor: grab; }
+#v-canvas:active { cursor: grabbing; }
+#v-canvas:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+#v-msg { position: absolute; left: 10px; bottom: 10px; margin: 0; padding: 3px 12px; border-radius: 6px; background: rgba(10, 36, 87, .82); color: #fff; font-size: .85rem; pointer-events: none; }
+#v-msg[hidden] { display: none; }
+.v-panel { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); padding: 12px 14px; display: grid; gap: 10px; background: #fff; }
+.v-panel[hidden] { display: none; }
+.v-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .9rem; }
+.v-run { flex-wrap: nowrap; }
+.v-run input { flex: 1; min-width: 0; accent-color: var(--navy); }
+#v-kilo { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy-deep); min-width: 4.2em; text-align: right; }
+.v-panel button, .v-panel select { font: inherit; font-size: .88rem; color: var(--navy); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.v-panel button:hover { border-color: var(--navy); }
+.v-panel button[aria-pressed="true"] { background: var(--cream); color: var(--navy-deep); border-color: #d8c890; font-weight: 700; }
+.v-panel button.v-main { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; min-width: 5em; }
+.v-panel select { border-radius: 6px; padding: 4px 6px; }
+.v-seg { display: inline-flex; }
+.v-seg button { border-radius: 0; margin-left: -1px; }
+.v-seg button:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.v-seg button:last-child { border-radius: 0 999px 999px 0; }
+.v-lab { color: var(--muted); min-width: 2.6em; }
+.v-chk { display: inline-flex; align-items: center; gap: 4px; }
+.v-chk input { accent-color: var(--navy); width: 1.05em; height: 1.05em; }
+#v-part-note { margin: 0; }
+@media (max-width: 640px) { #v-canvas { height: 56vh; } .v-panel button { padding: 6px 12px; } }

@@ -14,6 +14,8 @@
     <nav class="pages" aria-label="ページ">
       <a href="index.html">トップ</a>
       <a href="download.html">ダウンロード・導入</a>
+      <a href="viewer.html">3D ビューワ</a>
+      <a href="figure.html">線路の図</a>
       <a href="about.html">制作について</a>
       <a href="record.html" aria-current="page">作り方の記録</a>
       <a href="prompts.html">依頼文</a>
@@ -25,7 +27,7 @@
 <main class="wrap">
   <div class="page-title">
     <h1>作り方の記録</h1>
-    <p>取材チェックリスト、線路、分岐器、架線柱、踏切、鳥居などを、何を見て、どうやって決めたかの記録です（2026 年 12 月 23 日時点）。</p>
+    <p>取材チェックリスト、線路、分岐器、架線柱、踏切、鳥居などを、何を見て、どうやって決めたかの記録です（2026 年 12 月 25 日時点）。</p>
     <p class="note">BVE の画面に写る建物・地形・道路は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作った物です（<a href="credits.html#references">出典</a>）。</p>
   </div>
 
@@ -37,6 +39,9 @@
     <a href="#crossings">踏切</a>
     <a href="#torii">若宮大路と鳥居</a>
     <a href="#scenery">大船と北鎌倉の景色</a>
+    <a href="#stations">駅と橋</a>
+    <a href="#signals">信号と標識</a>
+    <a href="#memory">テクスチャの大きさ</a>
     <a href="#uponly">上りだけの景色</a>
     <a href="#check">確かめ方</a>
     <a href="#rest">まだ決まっていないこと</a>
@@ -44,7 +49,7 @@
 
   <section id="checklist">
     <h2>取材チェックリスト（Artifact）</h2>
-    <p>現地で見る物と、見た結果を 1 か所に集めるページです。Claude の Artifact（Claude が作って、ブラウザで開けるページ）で作りました。スマホで現地の値と写真を入れると、その記録を Claude が読み、map.txt と比べます。ページは公開していません。</p>
+    <p>現地で見る物と、見た結果を 1 か所に集めるページです。Claude の Artifact（Claude が作って、ブラウザで開けるページ）で作りました。スマホで現地の値と写真を入れると、その記録を Claude が読み、map.txt と比べます。ページは公開していませんが、「図」のタブだけを「<a href="figure.html">線路の図</a>」として載せています。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>タブ</th><th>できること</th></tr></thead>
@@ -97,12 +102,12 @@
     <h2>線路の形</h2>
     <h3>下り線と上り線</h3>
     <p>曲線標・勾配標・キロポストを現地で確かめた所は、標の値を優先します。PLATEAU の線路の線は模式的な物だったので、曲線の形には使っていません。標が見えない所は、航空写真のレールに合う半径と緩和曲線を決めています。</p>
-    <p>線路の値 342 個について、根拠を 1 つずつ対照表にしています。</p>
+    <p>線路の値 360 個について、根拠を 1 つずつ対照表にしています。</p>
     <div class="stats">
       <div><strong>119 個</strong><span>現地で確認済み</span></div>
-      <div><strong>61 個</strong><span>一部を航空写真から推定</span></div>
-      <div><strong>53 個</strong><span>すべて航空写真から推定</span></div>
-      <div><strong>109 個</strong><span>根拠の記録なし</span></div>
+      <div><strong>62 個</strong><span>一部を航空写真から推定</span></div>
+      <div><strong>69 個</strong><span>すべて航空写真から推定</span></div>
+      <div><strong>110 個</strong><span>根拠の記録なし</span></div>
     </div>
 
     <h3>標の値と写真が合わない曲線</h3>
@@ -143,16 +148,16 @@
     <p>並ぶ上り線も、同じ日に引き直しました。左 R640 → R1000（4k705〜4k845）→ R850（4k855〜5k037）→ R1000（5k047〜5k297）→ R920 で、下り線との間隔は 3.88〜5.80m です。はじめの R1000 は標の数字が読めず、R920 も標が無いので、どちらも推定です。下り線との間隔を保つために、鎌倉の構内の R850 と R640 は、標の位置から前後へ 2m ずつ延ばしました。</p>
 
     <h3>ほかの線路</h3>
-    <p>上り線のほかに、番線・側線・渡り線・江ノ電など 34 本の軌道を map.txt に置いています。航空写真の座標をそのままなぞると線路の通りが悪くなるので、半径と緩和曲線を決めてから、5m ごとの位置を計算しています。</p>
+    <p>上り線のほかに、番線・側線・渡り線・江ノ電など 45 本の軌道を map.txt に置いています。航空写真の座標をそのままなぞると線路の通りが悪くなるので、半径と緩和曲線を決めてから、5m ごとの位置を計算しています。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>場所</th><th>置いた線路</th><th>決め方</th></tr></thead>
         <tbody>
-          <tr><td>大船</td><td>6・7・9・10 番線、渡り線、南の電留線と引上線、車両センターへの入出区線</td><td>航空写真のレールに合わせて半径と緩和曲線を決める。上り線の立体交差は、取材の 33‰・25‰ の勾配</td></tr>
+          <tr><td>大船</td><td>6・7・9・10 番線、渡り線、南の電留線と引上線、車両センターへの入出区線</td><td>航空写真のレールに合わせて半径と緩和曲線を決める。6・7・9・10 番線は、ハンディスキャナの点群の位置に直した。上り線の立体交差は、取材の 33‰・25‰ の勾配</td></tr>
           <tr><td>扇ガ谷・名越</td><td>下り線と離れる上り線</td><td>トンネルの坑口、切通しの底の地形、航空写真。トンネルの中は坑口どうしをなめらかにつなぐ</td></tr>
           <tr><td>鎌倉</td><td>上り 1 番線、下り 1 番線</td><td>現地の曲線標の値を守り、位置を航空写真に合わせる</td></tr>
           <tr><td>鎌倉の先</td><td>江ノ電 2 線</td><td>横須賀線から見える範囲だけ。横須賀線より 3.3〜4.6m 低い</td></tr>
-          <tr><td>逗子</td><td>中線、下り 1 番線、側線、渡り線、池子への線</td><td>2017 年までに作った配置が中心。これから確かめる</td></tr>
+          <tr><td>逗子</td><td>中線、下り 1 番線、側線、渡り線、池子への線、電留線 1～7 番</td><td>2017 年までに作った配置が中心。電留線は、12 月 25 日に航空写真から推定して敷いた。これから確かめる</td></tr>
         </tbody>
       </table>
     </div>
@@ -175,6 +180,8 @@
           <tr><td>インピーダンスボンド</td><td>28 か所。線路のわきの箱と、レールへつなぐ電線</td><td>形は写真。どちら側に置くかは、当たる物が無い側を選んだ推定</td></tr>
           <tr><td>分岐器</td><td>8・10・12 番の片開きと、シーサスクロッシング。続いた分岐はまとめて、34 組</td><td>トングレールなどの長さは JIS。床板とまくらぎの間隔は写真からの推定</td></tr>
           <tr><td>転てつ機</td><td>電気転てつ機（NS 形）。39 か所。色の違う物を混ぜて置く</td><td>形と色は写真。高さと幅は日本信号の資料から読んだおおよその値。どの分岐がどの色かは実物と合わせていない</td></tr>
+          <tr><td>護輪軌条</td><td>レールから 85mm 離した、厚みとさびのある形</td><td>2013 年の写真</td></tr>
+          <tr><td>ATS-P の地上子</td><td>下り線と上り線の両方に置く。トンネルの中は暗い色</td><td>2013 年の写真</td></tr>
         </tbody>
       </table>
     </div>
@@ -199,25 +206,23 @@
       <img src="img/poles_lidar.jpg" alt="線路に沿って伸ばした航空写真と点群。点群に縦に並ぶ点が、航空写真の架線柱と同じ所にある" loading="lazy" width="1280" height="851">
       <figcaption>1・3 段目が航空写真、2・4 段目が同じ所の点群。縦に並ぶ黄色の点が架線柱。写真：国土交通省 PLATEAU 鎌倉市のオルソ写真、点群：データ提供：（神奈川県環境農政局緑政部森林再生課）を加工して作成</figcaption>
     </figure>
+    <p>はじめは内房線制作チーム様の架線柱と架線を借りていました。12 月 24 日に、全部を自作のモデルに替えました。</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>項目</th><th>数</th></tr></thead>
+        <thead><tr><th>物</th><th>作った形</th><th>根拠</th></tr></thead>
         <tbody>
-          <tr><td>点群の位置に立てた柱</td><td>242 か所</td></tr>
-          <tr><td>位置を推定した柱</td><td>17 か所（大船の構内、名越トンネルの前後など、点群で見えない所）</td></tr>
-          <tr><td>江ノ電の柱</td><td>9 本（同じ点群から。江ノ電の線路の高さに立てる）</td></tr>
-          <tr><td>架線</td><td>柱の間隔に合わせて、5〜61m の長さを 1m 刻みで用意</td></tr>
+          <tr><td>架線柱</td><td>303 本（うち江ノ電 9 本）。鋼管・コンクリート・鉄骨の柱を作り分ける</td><td>位置と高さは点群と航空写真、形は写真</td></tr>
+          <tr><td>ビーム</td><td>V トラス、鋼管、L 字のアングル、かご型。1 本ごとに幅と高さを合わせる</td><td>点群と写真。写真の無い所は推定</td></tr>
+          <tr><td>架線</td><td>上下の本線は、ちょう架線・補助ちょう架線・トロリ線の 3 本。側線は 2 本</td><td>写真と点群。き電線の本数は推定</td></tr>
+          <tr><td>張力装置</td><td>滑車とおもりの物と、ばね式の物</td><td>写真と点群</td></tr>
+          <tr><td>基礎</td><td>斜面に立つ柱は、まわりを吹付コンクリートで固めた形にする</td><td>写真</td></tr>
         </tbody>
       </table>
     </div>
-    <ul>
-      <li><strong>建物との当たり：</strong>柱と建物の位置を計算で比べ、刺さる所がないことを確かめています。</li>
-      <li><strong>上りの表裏：</strong>借りている柱のビームは、下りから見える側にしか面がありません。上りのシナリオでは、柱を 180 度回した物を使います。</li>
-      <li><strong>形：</strong>ビームの形や、片側だけの柱は、まだ実物に合わせていません。現地の写真で決めます。</li>
-    </ul>
+    <p>柱と建物、柱と転てつ機、柱と建築限界の当たりは、計算で比べて確かめています。</p>
     <figure>
-      <img src="img/poles_bve.jpg" alt="BVE の画面 4 枚。下りと上りの線路に、点群の位置に立てた架線柱が並ぶ" loading="lazy" width="1246" height="898">
-      <figcaption>立て直した架線柱（BVE の画面）。上の 2 枚が下り、下の 2 枚が上り。柱と架線は内房線制作チーム様の素材を加工して使用</figcaption>
+      <img src="img/catenary_bve.jpg" alt="BVE の画面 4 枚。滑車とおもりの張力装置、鉄骨の柱、ばね式の張力装置、V トラスのビーム" loading="lazy" width="1246" height="936">
+      <figcaption>作り直した架線柱と架線（BVE の画面）。左上と右上が滑車とおもりの張力装置、左下がばね式、右下が V トラスのビーム。空と草木は借用した素材（<a href="credits.html#borrowed">一覧</a>）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
     </figure>
   </section>
 
@@ -232,6 +237,12 @@
     <figure>
       <img src="img/crossings_bve.jpg" alt="BVE の画面 4 枚。斜めの道路が線路を横切り、渡り板が線路ごとにずれている" loading="lazy" width="1246" height="936">
       <figcaption>左上から、第三鎌倉道、小町、大町、久木の踏切（BVE の画面）。渡り板が、道路の向きに合わせて線路ごとにずれています</figcaption>
+    </figure>
+    <h3>踏切の設備</h3>
+    <p>写真のある 16 か所に、警報機・遮断機・黄と黒の柵・器具箱を置きました。形と色は 2013～2014 年の写真、位置は写真と点群、寸法は製造会社のカタログから決めています。遮断機の棒は、渡る道の路面の高さに合わせます。歩道のある踏切は歩道を緑に塗り、線路の間の舗装の端には縁石を置きました。非常ボタンは、写真のある 13 か所だけです。</p>
+    <figure>
+      <img src="img/crossing_gate_bve.jpg" alt="BVE の画面 4 枚。黄と黒の警報機、赤い灯、下りた遮断棒" loading="lazy" width="1246" height="877">
+      <figcaption>第一円覚寺踏切の警報機と遮断機（BVE の画面）。草木は BVE飯田保線区様の素材。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
     </figure>
     <details>
       <summary>踏切 24 か所の一覧（続きを開く）</summary>
@@ -317,6 +328,59 @@
     </figure>
   </section>
 
+  <section id="stations">
+    <h2>駅と橋</h2>
+    <p>駅のホームは、ハンディスキャナで歩いて測った点群 11 本を、実際の座標に合わせてから寸法を取りました。見た目は、設定の年代に近い 2013～2014 年の写真に合わせています。</p>
+    <figure>
+      <img src="img/platforms_bve.jpg" alt="BVE の画面 4 枚。上の 2 枚は大船、下の 2 枚は鎌倉のホームと上屋" loading="lazy" width="1246" height="879">
+      <figcaption>大船（上）と鎌倉（下）のホーム（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>場所</th><th>作った物</th><th>根拠</th></tr></thead>
+        <tbody>
+          <tr><td>大船</td><td>ホーム 3 面と上屋、盛土の法枠</td><td>点群、写真、航空写真</td></tr>
+          <tr><td>北鎌倉</td><td>円覚寺の前の池・木・石橋・柵</td><td>写真、点群</td></tr>
+          <tr><td>鎌倉</td><td>ホーム、東口と西口の駅舎、江ノ電の駅の屋根、昇降台、車掌用の ITV、両数の表示</td><td>点群、写真、PLATEAU の建物の形</td></tr>
+          <tr><td>若宮大路・滑川</td><td>ガードの鋼の桁、滑川の鉄道橋と道路橋、水面</td><td>写真、県の点群と地形</td></tr>
+          <tr><td>逗子</td><td>ホーム 2 面、北側の石垣、西口、跨線橋</td><td>写真、県の点群。ホームの表面は鎌倉と大船の物を流用</td></tr>
+          <tr><td>3k547～3k930</td><td>左の小川と道路、コンクリートの土留め、ガードレール</td><td>航空写真、地形、現地を知る人の指摘</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img src="img/enkakuji_bve.jpg" alt="BVE の画面 6 枚。北鎌倉の円覚寺の前の池と木、井桁のコンクリートの柵" loading="lazy" width="1246" height="623">
+      <figcaption>円覚寺の前（BVE の画面）。上が下り、下が上りから。草木は BVE飯田保線区様の素材を使用。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
+    <figure>
+      <img src="img/zushi_bve.jpg" alt="BVE の画面 4 枚。逗子駅のホーム、跨線橋、石垣と白い柵" loading="lazy" width="1246" height="936">
+      <figcaption>逗子駅（BVE の画面）。ホームの上屋はまだ無い。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
+    <figure>
+      <img src="img/stream_bve.jpg" alt="BVE の画面 2 枚。線路と道路のあいだの小川、コンクリートの土留めとガードレール" loading="lazy" width="1246" height="465">
+      <figcaption>3k547〜3k930 の左の小川と道路（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
+  </section>
+
+  <section id="signals">
+    <h2>信号と標識</h2>
+    <p>信号機は、12 月 23 日に自作の物へ替えました。灯の光は、近くと遠くで見え方が変わるので、BVE6 の画面で確かめながら大きさと明るさを決めています。</p>
+    <figure>
+      <img src="img/signals_bve.jpg" alt="BVE の画面 6 枚。四灯、中継、五灯の信号機と、駅の手前に並ぶ場内信号機" loading="lazy" width="1246" height="585">
+      <figcaption>信号機（BVE の画面）。柱とアームは BVE飯田保線区様の素材。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
+    </figure>
+    <ul>
+      <li><strong>作った物：</strong>三灯・四灯・五灯・中継の信号機、番号標、特殊信号発光器、入換信号機、ホームの非常停止ボタン、停止位置目標、進路予告表示器、エアセクションの標識。</li>
+      <li><strong>反対の線：</strong>下りから見える上り線の信号機や地上子も、上りのシナリオと同じ物を置きます。</li>
+      <li><strong>推定の物：</strong>写真に写っていない標識は、推定で置いた所を文書に残しています。</li>
+    </ul>
+  </section>
+
+  <section id="memory">
+    <h2>テクスチャの大きさ</h2>
+    <p>作り込みを進めると、テクスチャの量がノート PC には重くなりました。BVE6 が確保するメモリは、一時 15.1GB になりました。見た目の差が分からない大きさまで縮め、DDS（DXT1・DXT5）で圧縮して、4.4GB まで減らしました（12 月 24 日の測定）。いまは、全部のテクスチャの合計が 1.5GB を超えないように、道具で数えています。</p>
+  </section>
+
   <section id="uponly">
     <h2>上りのシナリオだけの景色</h2>
     <p>逗子→大船の上りのシナリオは、下りの map.txt を逆向きに変換して作っています。上りの大船では東海道線がよく見えるので、東海道線の線路は上りの時だけ表示し、下りを重くしないようにしました。</p>
@@ -335,7 +399,7 @@
     <ul>
       <li><strong>BVE で開く：</strong>BVE Trainsim 6 で読み込み、エラーが 0 件なことを確かめます。視点を動かして画面を撮る所は、<a href="https://github.com/simasima2026/BveDevBridge">BveDevBridge</a> を使い、Claude がスクリプトで動かしています。</li>
       <li><strong>計算で調べる：</strong>柱と建物の当たり、線路と地面の高さ、下りと上りの線路の抜けは、全線を計算で調べます。</li>
-      <li><strong>建築限界：</strong>線路のまわりの決まった範囲（幅 3.8m）に、柱や標識が入っていないかを、全部の線路で調べます。12 月 23 日の点検では、下りのシナリオで 0 件、上りのシナリオで 1 件（2cm）でした。範囲の寸法は、鉄道総研の報告の図から取りました（<a href="credits.html#references">出典</a>）。</li>
+      <li><strong>建築限界：</strong>線路のまわりの決まった範囲（幅 3.8m）に、柱や標識が入っていないかを、全部の線路で調べます。12 月 25 日の点検では、下りのシナリオ、上りのシナリオとも、本線で 0 件でした。範囲の寸法は、鉄道総研の報告の図から取りました（<a href="credits.html#references">出典</a>）。</li>
       <li><strong>透けるテクスチャの順番：</strong>草や柵のような透ける物は、置く順番を間違えると、後ろの地面が抜けて見えます。順番を計算で確かめています。</li>
       <li><strong>まだの物：</strong>今の版で全線を通して運転することと、ノート PC での軽さの確認。</li>
     </ul>
@@ -347,9 +411,9 @@
       <li><strong>R520 と左右の R420：</strong>標の値と写真で、曲がる角度が違う原因。</li>
       <li><strong>0k400〜1k100 のどこか：</strong>map.txt のキロ程と地図の距離に、約 10m の差がある。両側のキロポストと踏切の看板は正しいと分かったが、原因は分かっていない。</li>
       <li><strong>鎌倉の先の上り線：</strong>標の数字が読めていない曲線（4k705 から）と、5k327 から先の R920。</li>
-      <li><strong>逗子の手前から先：</strong>曲線と構内の線路。まだ取材していない。</li>
-      <li><strong>設備の細かい形：</strong>架線柱のビーム、扇ガ谷ガードと若宮大路ガードの桁、インピーダンスボンドがどちら側にあるか。</li>
-      <li><strong>駅：</strong>北鎌倉の下りホームのほかの、ホームの上屋や駅ビル。</li>
+      <li><strong>逗子の手前から先：</strong>曲線と構内の線路、電留線。まだ取材していない。</li>
+      <li><strong>設備の細かい形：</strong>扇ガ谷ガードの桁、き電線の本数、インピーダンスボンドがどちら側にあるか。</li>
+      <li><strong>駅：</strong>逗子のホームの上屋と、大船の駅ビル。</li>
     </ul>
   </section>
 </main>
@@ -360,6 +424,8 @@
       <a href="../index.html">雪ノ下製作所</a>
       <a href="index.html">横須賀線 トップ</a>
       <a href="download.html">ダウンロード・導入</a>
+      <a href="viewer.html">3D ビューワ</a>
+      <a href="figure.html">線路の図</a>
       <a href="about.html">制作について</a>
       <a href="record.html">作り方の記録</a>
       <a href="prompts.html">依頼文</a>
