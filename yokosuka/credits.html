@@ -13,12 +13,11 @@
     <div class="brand-wrap"><a class="crumb" href="../index.html">雪ノ下製作所</a><a class="brand" href="index.html">横須賀線 BVE路線データ</a></div>
     <nav class="pages" aria-label="ページ">
       <a href="index.html">トップ</a>
-      <a href="download.html">ダウンロード・導入</a>
+      <a href="download.html">ダウンロード</a>
       <a href="viewer.html">3D ビューワ</a>
       <a href="figure.html">線路の図</a>
+      <a href="record.html">作り方</a>
       <a href="about.html">制作について</a>
-      <a href="record.html">作り方の記録</a>
-      <a href="prompts.html">依頼文</a>
       <a href="credits.html" aria-current="page">出典・利用条件</a>
     </nav>
   </div>
@@ -35,65 +34,55 @@
       <table>
         <thead><tr><th>素材</th><th>作者</th><th>備考</th></tr></thead>
         <tbody>
-          <tr><td>スカイドーム各種</td><td>額田倫太郎 様</td><td>テクスチャの大きさを調整して使用</td></tr>
+          <tr><td>スカイドーム各種</td><td>額田倫太郎 様</td><td>テクスチャのサイズを変更</td></tr>
           <tr><td>grass.png</td><td>mackoy 様</td><td>内房線オブジェクトデータより</td></tr>
-          <tr><td>信号柱・信号機のアーム</td><td>BVE飯田保線区 様</td><td>柱の一部は足場の高さを変えて使用。信号機の本体は 2026 年 12 月 23 日に自作へ置き換え</td></tr>
-          <tr><td>植生（草むら・雑木・竹・杉）</td><td>BVE飯田保線区 様</td><td><a href="https://bve.iida-hosenku.com/data.html">汎用ストラクチャデータ集</a>を相対パスで参照。この路線データには含まない</td></tr>
-          <tr><td>軌道ストラクチャ</td><td>K_40'2 様</td><td>2026 年 12 月 23 日から、見える所は自作の線路に置き換え</td></tr>
+          <tr><td>信号柱・信号機のアーム</td><td>BVE飯田保線区 様</td><td>柱の一部は足場の高さを変更。信号機の本体は自作</td></tr>
+          <tr><td>植生（草むら・雑木・竹・杉）</td><td>BVE飯田保線区 様</td><td><a href="https://bve.iida-hosenku.com/data.html">汎用ストラクチャデータ集</a>を相対パスで参照（同梱していません）</td></tr>
+          <tr><td>軌道ストラクチャ</td><td>K_40'2 様</td><td>本線などは自作に差し替え済み</td></tr>
           <tr><td>距離標・勾配標・逓減標</td><td>NT/fiv 様</td><td></td></tr>
-          <tr><td>上りの大船の東海道線の線路（断面・テクスチャ）</td><td>内房線制作チーム 様</td><td>BVE Trainsim 内房線（Uchibo20）の線路を加工</td></tr>
+          <tr><td>東海道線の線路（上りシナリオの大船）</td><td>内房線制作チーム 様</td><td>BVE Trainsim 内房線（Uchibo20）の線路の断面とテクスチャを加工</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">一部の素材は出所を確認中です。確認でき次第、追記します。</p>
+    <p class="note">一部の素材は出所を確認中です。</p>
   </section>
 
   <section id="references">
-    <h2>参考文献</h2>
+    <h2>公開データ・参考文献</h2>
     <div class="table-wrap">
       <table class="refs">
-        <thead><tr><th>出典</th><th>使い道</th></tr></thead>
+        <thead><tr><th>出典</th><th>用途</th></tr></thead>
         <tbody>
-          <tr><td>出典：国土交通省 PLATEAU ウェブサイト（<a href="https://www.geospatial.jp/ckan/dataset/plateau-14204-kamakura-shi-2024">https://www.geospatial.jp/ckan/dataset/plateau-14204-kamakura-shi-2024</a>）の 3D都市モデル（鎌倉市 2024年度）を加工して作成</td><td>建物・地形・道路・地面の写真、大船の橋と歩道橋の位置、鎌倉駅の駅舎の形、道路の歩道と線の位置、線路の位置の確認。3D ビューワの建物・地形と点群の色、線路の図の航空写真・建物・道路</td></tr>
-          <tr><td>データ提供：（神奈川県環境農政局緑政部森林再生課）　神奈川県 令和3年度 3次元点群（<a href="https://www.geospatial.jp/ckan/dataset/kanagawa-2021-pointcloud">G空間情報センター</a>、CC BY）を加工して作成</td><td>地形、レール面の高さ、駅の上屋の寸法、架線柱の位置、湘南モノレールの高架・大船の橋・駅前のホテル・大船観音と丘の形、鳥居と北鎌倉のホームの寸法、大船の留置線の高さ、若宮大路ガードと滑川の橋、逗子駅の石垣と跨線橋の寸法。3D ビューワの点群のサンプル</td></tr>
-          <tr><td>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）のデータを加工して作成</td><td>逗子市の道路、逗子側の線路の位置の基準</td></tr>
-          <tr><td>出典：国土地理院 地理院タイル（全国最新写真（シームレス））を加工して作成</td><td>線路の位置の確認、逗子市の道路の線の位置。線路の図の、逗子の側の写真</td></tr>
+          <tr><td>出典：国土交通省 PLATEAU ウェブサイト（<a href="https://www.geospatial.jp/ckan/dataset/plateau-14204-kamakura-shi-2024">https://www.geospatial.jp/ckan/dataset/plateau-14204-kamakura-shi-2024</a>）の 3D都市モデル（鎌倉市 2024年度）を加工して作成</td><td>建物、地形、道路、航空写真、線路の位置の確認</td></tr>
+          <tr><td>データ提供：（神奈川県環境農政局緑政部森林再生課）　神奈川県 令和3年度 3次元点群（<a href="https://www.geospatial.jp/ckan/dataset/kanagawa-2021-pointcloud">G空間情報センター</a>、CC BY）を加工して作成</td><td>地形、レール面の高さ、架線柱の位置、駅・橋・鳥居・大船観音などの寸法、3D ビューワの点群（本サイトでは「PLATEAU 点群」と表記）</td></tr>
+          <tr><td>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）のデータを加工して作成</td><td>逗子市の道路、逗子側の線路の位置</td></tr>
+          <tr><td>出典：国土地理院 地理院タイル（全国最新写真（シームレス））を加工して作成</td><td>線路の位置の確認、逗子市の航空写真</td></tr>
           <tr><td>今尾恵介 監修『JR東日本全線【決定版】鉄道地図帳 Vol.3 横浜支社管内編』（学研ムック）</td><td>最初の版（2013〜2017 年）の制作</td></tr>
           <tr><td>国土交通省 多言語解説文データベース（<a href="https://www.mlit.go.jp/tagengo-db/R2-01200.html">https://www.mlit.go.jp/tagengo-db/R2-01200.html</a>）</td><td>若宮大路の一の鳥居の高さ</td></tr>
           <tr><td>jinjafan（<a href="https://jinjafan.jp/1400497/spots/777/">https://jinjafan.jp/1400497/spots/777/</a>）</td><td>若宮大路の一の鳥居の寸法と材料、二の鳥居の材料と色</td></tr>
-          <tr><td>芳賀昭弘ほか「ホーム付近の建築限界と車両限界の変遷」鉄道総研報告 Vol.25 No.1（2011）（<a href="https://bunken.rtri.or.jp/doc/fileDown.jsp?RairacID=0001003409">https://bunken.rtri.or.jp/doc/fileDown.jsp?RairacID=0001003409</a>）</td><td>建築限界の寸法（図9）。架線柱や標識の位置の点検</td></tr>
+          <tr><td>芳賀昭弘ほか「ホーム付近の建築限界と車両限界の変遷」鉄道総研報告 Vol.25 No.1（2011）（<a href="https://bunken.rtri.or.jp/doc/fileDown.jsp?RairacID=0001003409">https://bunken.rtri.or.jp/doc/fileDown.jsp?RairacID=0001003409</a>）</td><td>建築限界の寸法（図9）</td></tr>
           <tr><td>JFE スチール カタログ d1j-003（<a href="https://www.jfe-steel.co.jp/products/katakou/catalog/d1j-003.pdf">https://www.jfe-steel.co.jp/products/katakou/catalog/d1j-003.pdf</a>）</td><td>60kg レールの断面の寸法</td></tr>
           <tr><td>JIS E 1118:2012、E 1116:1994、E 1201:2012（<a href="https://kikakurui.com/">kikakurui.com</a> で閲覧）</td><td>締結装置、継目板、PC まくらぎの寸法</td></tr>
           <tr><td>JIS E 1303:2001、E 1304:2001（<a href="https://kikakurui.com/">kikakurui.com</a> で閲覧）</td><td>分岐器の部品の長さと線形</td></tr>
           <tr><td>JIS E 1126:2012（<a href="https://kikakurui.com/">kikakurui.com</a> で閲覧）</td><td>ロングレールの伸縮継目の寸法</td></tr>
-          <tr><td>ケーブルトラフ（JIS A 5372）の製品のページ：<a href="https://www.nittoh-concrete.jp/cable.html">日東コンクリート工業</a>、<a href="https://www.doi-web.com/product/p751/">土井製作所</a>、<a href="https://manholes.co.jp/product/concrete/cable-trough/">マンホール商会</a>、<a href="https://www.ipros.com/product/detail/2000314399/">安達コンクリート工業</a></td><td>みぞとふたの寸法。画像は使っていません</td></tr>
-          <tr><td>伸縮継目の向きの説明（<a href="https://ameblo.jp/raillover/entry-12741441805.html">https://ameblo.jp/raillover/entry-12741441805.html</a>）</td><td>トングレールを敷く側。画像は使っていません</td></tr>
-          <tr><td>日本信号 電気転てつ機（NS 形）の資料（<a href="https://www.signal.co.jp/wordpress/wp-content/uploads/2021/04/%E2%91%A1%E9%9B%BB%E6%B0%97%E8%BB%A2%E3%81%A6%E3%81%A4%E6%A9%9F.pdf">PDF</a>）</td><td>転てつ機のおおよその高さと幅</td></tr>
+          <tr><td>ケーブルトラフ（JIS A 5372）の製品のページ：<a href="https://www.nittoh-concrete.jp/cable.html">日東コンクリート工業</a>、<a href="https://www.doi-web.com/product/p751/">土井製作所</a>、<a href="https://manholes.co.jp/product/concrete/cable-trough/">マンホール商会</a>、<a href="https://www.ipros.com/product/detail/2000314399/">安達コンクリート工業</a></td><td>ケーブルトラフの寸法</td></tr>
+          <tr><td>伸縮継目の向きの説明（<a href="https://ameblo.jp/raillover/entry-12741441805.html">https://ameblo.jp/raillover/entry-12741441805.html</a>）</td><td>伸縮継目の向き</td></tr>
+          <tr><td>日本信号 電気転てつ機（NS 形）の資料（<a href="https://www.signal.co.jp/wordpress/wp-content/uploads/2021/04/%E2%91%A1%E9%9B%BB%E6%B0%97%E8%BB%A2%E3%81%A6%E3%81%A4%E6%A9%9F.pdf">PDF</a>）</td><td>転てつ機の寸法</td></tr>
           <tr><td>三工社 製品総合カタログ 鉄道信号編 2024（<a href="https://my.ebook5.net/sankosha/catalog2024_railway/">https://my.ebook5.net/sankosha/catalog2024_railway/</a>）、東邦電機工業 進路予告機（LED 形）2 灯用（<a href="https://www.ipros.com/product/detail/2001486187/">https://www.ipros.com/product/detail/2001486187/</a>）</td><td>進路予告表示器の形と寸法</td></tr>
-          <tr><td>東邦電機工業 踏切のカタログ（<a href="https://toho-elc.co.jp/data/202507/bin6863aaec48d46.pdf">PDF</a>）</td><td>踏切の警報機と遮断機の寸法</td></tr>
-          <tr><td>山手貨物線の進路予告機の写真（<a href="https://ameblo.jp/paten02/entry-11613816187.html">https://ameblo.jp/paten02/entry-11613816187.html</a>）、元運転士の解説（<a href="https://brikin10nblog.com/">https://brikin10nblog.com/</a> の「進路表示機」「進路予告機」）</td><td>進路予告表示器の形と、灯の点き方。画像は使っていません</td></tr>
+          <tr><td>東邦電機工業 踏切のカタログ（<a href="https://toho-elc.co.jp/data/202507/bin6863aaec48d46.pdf">PDF</a>）</td><td>警報機と遮断機の寸法</td></tr>
+          <tr><td>山手貨物線の進路予告機の写真（<a href="https://ameblo.jp/paten02/entry-11613816187.html">https://ameblo.jp/paten02/entry-11613816187.html</a>）、元運転士の解説（<a href="https://brikin10nblog.com/">https://brikin10nblog.com/</a> の「進路表示機」「進路予告機」）</td><td>進路予告表示器の形と点灯のしかた</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">カタログと個人のページは寸法と形の参考にしたもので、画像は使っていません。</p>
   </section>
 
   <section id="terms">
     <h2>利用条件</h2>
-    <h3>路線データ（map.txt・自作ストラクチャ・シナリオ）</h3>
-    <ul>
-      <li><strong>してよいこと：</strong>引用、ほかの路線データからの参照（相対パスでの読み込みなど）、AI の学習への利用。</li>
-      <li><strong>禁止：</strong>この横須賀線のデータを改変して公開すること（作者の同一性保持権のため）。</li>
-    </ul>
-    <h3>3D ビューワと線路の図</h3>
-    <ul>
-      <li>3D ビューワには、自作の物と、公開データから作った物だけを入れています。借用した素材（草木・空・信号柱・距離標・標識など）は入れず、草木は絵で描いた木に、信号柱は無地の柱に替えています。</li>
-      <li>自作の物と、自分のスキャナで歩いて測った点群（7 か所）は、上の「路線データ」と同じ条件です。公開データから作った物とほかの点群は、それぞれの提供元の条件（上の<a href="#references">参考文献</a>）に従います。</li>
-    </ul>
-    <h3>制作に使った道具（bvegen など）</h3>
-    <p>MIT ライセンスで公開する予定です。</p>
-    <h3>借用素材・公開データ</h3>
-    <p>それぞれの作者・提供元に権利があり、それぞれの条件に従います。MIT ライセンスは適用されません。</p>
-    <p class="note">このデータは個人の制作物で、鉄道事業者とは関係ありません。このデータを使って生じたことについて、作者は責任を負いません。</p>
+    <p>map.txt、自作ストラクチャ、シナリオは、引用やほかの路線データからの参照（相対パスでの読み込みなど）、AI の学習に利用できます。改変したデータの公開は、同一性保持権のため禁止します。</p>
+    <p>3D ビューワの自作ストラクチャと、ハンディ LiDAR 点群 7 か所も同じ条件です。</p>
+    <p>借用した素材と公開データは、それぞれの作者・提供元の条件に従ってください。制作用のツール（bvegen など）は MIT ライセンスで公開予定です。</p>
+    <p class="note">個人が制作したデータであり、鉄道事業者とは関係ありません。利用によって生じた損害について、作者は責任を負いません。</p>
   </section>
 </main>
 
@@ -102,12 +91,11 @@
     <nav class="footer-links" aria-label="ページの一覧">
       <a href="../index.html">雪ノ下製作所</a>
       <a href="index.html">横須賀線 トップ</a>
-      <a href="download.html">ダウンロード・導入</a>
+      <a href="download.html">ダウンロード</a>
       <a href="viewer.html">3D ビューワ</a>
       <a href="figure.html">線路の図</a>
+      <a href="record.html">作り方</a>
       <a href="about.html">制作について</a>
-      <a href="record.html">作り方の記録</a>
-      <a href="prompts.html">依頼文</a>
       <a href="credits.html">出典・利用条件</a>
     </nav>
     <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>

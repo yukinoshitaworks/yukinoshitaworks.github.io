@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>制作について｜横須賀線 BVE路線データ</title>
-<meta name="description" content="横須賀線（大船〜逗子）BVE路線データの制作の経緯。AI（Claude）の使い方、エージェントの構成、作業の概要、更新履歴。">
+<meta name="description" content="横須賀線（大船〜逗子）BVE路線データの制作の経緯と更新履歴。">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -13,12 +13,11 @@
     <div class="brand-wrap"><a class="crumb" href="../index.html">雪ノ下製作所</a><a class="brand" href="index.html">横須賀線 BVE路線データ</a></div>
     <nav class="pages" aria-label="ページ">
       <a href="index.html">トップ</a>
-      <a href="download.html">ダウンロード・導入</a>
+      <a href="download.html">ダウンロード</a>
       <a href="viewer.html">3D ビューワ</a>
       <a href="figure.html">線路の図</a>
+      <a href="record.html">作り方</a>
       <a href="about.html" aria-current="page">制作について</a>
-      <a href="record.html">作り方の記録</a>
-      <a href="prompts.html">依頼文</a>
       <a href="credits.html">出典・利用条件</a>
     </nav>
   </div>
@@ -27,240 +26,44 @@
 <main class="wrap">
   <div class="page-title">
     <h1>制作について</h1>
-    <p>2013〜2017 年に手作業で作ったデータを、2026 年に AI（Claude）と相談しながら作り直しています。</p>
   </div>
-
-  <nav class="subnav" aria-label="このページの目次">
-    <a href="#making">経緯</a>
-    <a href="#claude">Claude の使い方</a>
-    <a href="#agents">エージェントの構成</a>
-    <a href="#log">作業の概要</a>
-    <a href="#history">更新履歴</a>
-    <a href="#contact">連絡先</a>
-  </nav>
 
   <section id="making">
     <h2>経緯</h2>
-    <p>
-      最初の版は 2013〜2017 年に作りました。曲線標やキロポストを現地で記録して線路の形を決めましたが、沿線の建物や地形、架線柱までは手が回らず、長く未完成のままでした。
-    </p>
-    <p>
-      2026 年 11 月、Anthropic の AI「Claude」に手伝ってもらって作り直しを始めました。私が書いたのは日本語の依頼文だけで、map.txt の整理、公開データを読み込むプログラム、建物・地形・架線柱の自動生成、確認用のページは、Claude が書きました。
-    </p>
-    <div class="stats">
-      <div><strong>約 590 回</strong><span>送った依頼文（11 月 29 日から）</span></div>
-      <div><strong>約 640 回</strong><span>記録した変更（git のコミット）</span></div>
-      <div><strong>約 4 万 1 千行</strong><span>Claude が書いた道具の Python（線路の検討用の計算は別）</span></div>
-      <div><strong>11</strong><span>同時に動かした Claude のセッション</span></div>
-    </div>
-    <div class="next">
-      <a href="record.html"><strong>作り方の記録</strong><span>取材チェックリスト、線路、架線柱、踏切、鳥居を、何を見てどう決めたか</span></a>
-      <a href="prompts.html"><strong>依頼文の記録</strong><span>Claude に実際に送った文面の抜粋</span></a>
-    </div>
-    <p class="note">数は 2026 年 12 月 25 日時点です。</p>
+    <p>最初の版は 2013〜2017 年に作りました。現地で曲線標やキロポストを調べて線路を敷きましたが、建物や地形、架線柱は未完成のままでした。</p>
+    <p>2026 年 11 月から、AI の Claude を使って作り直しています。map.txt の整理と、公開データから建物、地形、架線柱を生成するプログラムは Claude が書きました。</p>
   </section>
 
   <section id="claude">
     <h2>Claude の使い方</h2>
-    <p>Windows のデスクトップアプリ「Claude」の Code タブ（Claude Code）を使いました。モデルは、12 月 22 日の途中まで Claude Opus 5.5、そのあとは Claude Opus 5.6 です。今回使った機能は次のとおりです。</p>
-    <div class="grid">
-      <div class="card">
-        <h3>ファイルとコマンド</h3>
-        <p>パソコンの中の map.txt や .x を読み書きし、Python や Blender を動かします。BVE6 で読み込んで、エラーが出ないかも確かめます。</p>
-      </div>
-      <div class="card">
-        <h3>画像を見て判断する</h3>
-        <p>BVE のスクリーンショットや、航空写真に線路を重ねた図を見て、「屋根が架線柱とぶつかっている」「線路が道路をたどっている」といった誤りを見つけます。</p>
-      </div>
-      <div class="card">
-        <h3>公開データを集める</h3>
-        <p>PLATEAU、神奈川県の点群、OpenStreetMap、地理院タイルを入手し、形式を調べて変換します。出典の書き方もそのつど記録します。</p>
-      </div>
-      <div class="card">
-        <h3>複数のセッション</h3>
-        <p>作業を目的ごとに分けて、同時に進めています。はじめは 6 つ、12 月 23 日からは 11 のセッションです。セッションどうしは、メッセージを送り合って連携します（下の図）。</p>
-      </div>
-      <div class="card">
-        <h3>Artifact（ページ）</h3>
-        <p>取材チェックリスト（スマホで現地の値や写真を記録）、線形の直す前と後の比較、点群ビューワーを、ブラウザで開けるページとして作りました（<a href="record.html#checklist">チェックリストの中身</a>）。</p>
-      </div>
-      <div class="card">
-        <h3>Blender をスクリプトで動かす</h3>
-        <p>点群の断面から北鎌倉駅の上屋の寸法を測り、Claude が書いたスクリプトで Blender を動かして、屋根・柱・床を組み立てて .x に書き出しました。</p>
-      </div>
-      <div class="card">
-        <h3>スマホから続ける</h3>
-        <p>Remote Control で、パソコンで動いている作業を、スマホの Claude アプリから見て指示できます。</p>
-      </div>
-      <div class="card">
-        <h3>決めたことを覚える</h3>
-        <p>「テクスチャは自分で撮った写真だけ」「出典はそのつど書き足す」といった決まりを、メモリに残して次の会話でも守ります。</p>
-      </div>
-    </div>
-    <h3>人が受け持ったこと</h3>
+    <p>Windows 版アプリの Claude Code を使っています。線形、架線、信号、駅、地形などの担当ごとにセッションを分け、最大 11 個を並行して動かしました。線形の変更は、必ず自分で確認してから反映しています。</p>
+    <p>写真や点群から寸法を測り、Blender で .x を書き出すところまで Claude に任せています。ただし、大船の構内に木が生えていたり、緩和曲線が 5m しかなかったりと、現地や実物を知らないと気づけない間違いもあり、見つけるたびに直しました。借用素材の利用条件は自分で確認しています。</p>
+    <p>12 月 25 日までに送ったプロンプトは約 590 件です。一部を<a href="prompts.html">プロンプトの記録</a>に載せています。</p>
+  </section>
+
+  <section id="todo">
+    <h2>未完成の箇所</h2>
     <ul>
-      <li><strong>現地の様子：</strong>「大船の構内に木はほとんどない」「緩和曲線 5m は短すぎる」のように、実物を知っている人が直しました。</li>
-      <li><strong>推測の扱い：</strong>データが足りない所は推測になります。推測した値と、取材で確かめた値を分けて記録しています。</li>
-      <li><strong>権利の判断：</strong>他の作者の素材を使ってよいかは、利用条件を読んで自分で決めました。</li>
-      <li><strong>見た目の好み：</strong>「窓が規則正しすぎて不自然」のような感覚の判断。</li>
+      <li>逗子駅の手前から先は未取材です。電留線の位置は航空写真から推定しています。</li>
+      <li>踏切 8 か所は写真がなく、警報機と遮断機を設置していません。</li>
+      <li>逗子駅のホーム上屋と、大船の駅ビルは未製作です。</li>
+      <li>最新版での全線の試運転と、ノート PC での動作確認はまだです。</li>
     </ul>
   </section>
-
-  <section id="agents">
-    <h2>エージェントの構成</h2>
-    <p>2 日目に、1 つの会話を目的ごとに分けました。12 月 23 日には、ストラクチャの担当を、線路・架線・信号・土木・駅・小物に分けています。全員が同じフォルダで作業し、自分の担当のファイルだけを変えます。線路の形を変える時は、必ず人の了承を得てから入れる決まりにしました。</p>
-    <div class="agents">
-      <div class="agent main">
-        <strong>親のセッション</strong>
-        <span>map.txt の整理、架線柱・架線、出典の管理、同人誌の原稿、このページ。ほかのセッションの連絡をまとめる</span>
-      </div>
-      <div class="agent-children">
-        <div class="agent"><strong>線形の推定</strong><span>線路の曲線・勾配を、地図・地形・点群と比べて確かめる。取材チェックリスト</span></div>
-        <div class="agent"><strong>PLATEAU の建物と地形</strong><span>建物・地形・道路・法面を作って並べる。干渉の検査</span></div>
-        <div class="agent"><strong>3DGS・点群のストラクチャ</strong><span>点群の位置合わせと寸法、写真の整理。下の 6 つの担当をまとめる</span></div>
-        <div class="agent"><strong>上り線の生成</strong><span>上り線の形と高さ。逗子→大船の上りシナリオ</span></div>
-        <div class="agent"><strong>軌道</strong><span>レール・まくらぎ・分岐器・転てつ機・護輪軌条</span></div>
-        <div class="agent"><strong>架線</strong><span>架線柱・ビーム・電線・張力装置</span></div>
-        <div class="agent"><strong>信号・標識</strong><span>信号機と光、標識、発光器、進路予告表示器</span></div>
-        <div class="agent"><strong>土木構造物</strong><span>橋・土留め・石垣・法枠・道路の線と縁石</span></div>
-        <div class="agent"><strong>駅構内</strong><span>ホーム・上屋・駅舎・昇降台</span></div>
-        <div class="agent"><strong>その他</strong><span>踏切の設備、柵、非常ボタンなど線路ぎわの小物</span></div>
-        <div class="agent"><strong>シナリオ全体の確認</strong><span>全体を読み、直すべき所と素材の出所を一覧にする</span></div>
-      </div>
-    </div>
-    <h3>線路の形を直した時の連携</h3>
-    <ol class="flow">
-      <li><strong>線形の推定</strong>が、人の了承を得て map.txt の曲線・勾配を直す</li>
-      <li><strong>軌道</strong>と<strong>架線</strong>が、線路の部品と架線柱を合わせる</li>
-      <li><strong>PLATEAU の建物と地形</strong>が、地形と建物を作り直して BVE6 で確かめる</li>
-      <li><strong>上り線の生成</strong>が、上りの下書きを作り直す</li>
-    </ol>
-    <p class="note">直しを取り消した時も、同じ順で元に戻します。新しいデータを使い始めたセッションは、出典を親に知らせ、親が借用リストに書き足します。</p>
-  </section>
-
-  <section id="log">
-    <h2>作業の概要（12 月 3 日から）</h2>
-    <p>配布ページのドラフトを作った 12 月 3 日から 25 日までに進めたことです。</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>日付</th><th>進めたこと</th></tr></thead>
-        <tbody>
-          <tr><td>12/3〜4</td><td><strong>配布ページを公開。</strong>取材チェックリストに、直す前と後の平面図の比較と、点群の 3D 表示を足す。年代の設定を 2016 年ごろに決める</td></tr>
-          <tr><td>12/5〜6</td><td><strong>大船〜鎌倉を現地取材。</strong>チェックリストに記録した曲線標の値を、map.txt へ入れる。PLATEAU の線路の線は模式的な物と分かり、曲線の形は現地の標を優先することにする</td></tr>
-          <tr><td>12/7</td><td><strong>map.txt の距離程を、東京起点の実際のキロ程に直す。</strong>踏切の位置を文献のキロ程に合わせる。航空写真の線路に法線を引き、円の中心がそろうかを見て、曲線の始まりと終わりを人が決められる図を作る。大船を出た先の左 R320 と、名越踏切の手前の R920 を直し、曲線標の位置も曲線に連動させる</td></tr>
-          <tr><td>12/8</td><td>速度制限の区間を、曲線の位置に連動させる。チェックリストの平面図に、法線・信号機・地上子を重ねる。路線制作に使えそうなほかの道具を調べる</td></tr>
-          <tr><td>12/9〜11</td><td><strong>北鎌倉〜鎌倉をもう一度取材。</strong>鎌倉の手前の下り線の右 R420 と、その先の曲線・勾配を直す。並ぶ上り線の右 R390 は、標の値の組み合わせを何通りも試したうえで保留にする</td></tr>
-          <tr><td>12/12</td><td><strong>扇ガ谷トンネルの前後の上り線を引き直す。</strong>線路の値が、現地で確かめた物か、航空写真からの推定かを分けた対照表を作る。点群ビューワーで、点群の傾きも直せるようにする</td></tr>
-          <tr><td>12/13</td><td><strong>鎌倉の構内と、大船の立体交差の上り線を引き直す。</strong>大船は取材の 33‰・25‰ の勾配と、車両センターへの入出区線も入れる。新しい線路に合わせて地面と建物を作り直し、最大 13.5m あった地面の継ぎ目の段差を直す。点群ビューワーでは、航空写真を貼った地形を初めから表示する</td></tr>
-          <tr><td>12/14</td><td><strong>大船〜名越トンネルの配線を、航空写真のレールに合わせる。</strong>大船の 6・7 番線と渡り線を、半径と緩和曲線を決めてから引き直し、南の電留線も足す。鎌倉〜名越は現地の曲線標の値に直し、江ノ電の線路と、若宮大路の道路・鳥居を作る。扇ガ谷トンネルの前後の山をなめらかにし、草木を植える。上りのシナリオに信号機と停車位置を入れる。神奈川県の点群を全線の分そろえ、架線柱を 280 本拾い出す</td></tr>
-          <tr><td>12/15</td><td><strong>踏切 24 か所を確かめ、現地の看板のキロ程に合わせる。</strong>斜めの踏切は、渡り板と舗装の形も直す。大船の上り本線の初めの曲線を右 R400 に引き直す。上りのシナリオに、大船の東海道線の線路を入れる。取材チェックリストの 3 つのタブを 1 つにまとめる</td></tr>
-          <tr><td>12/16</td><td><strong>架線柱を点群の位置に立て直し、江ノ電にも専用の柱を立てる。</strong>0 キロポストを 46k520 に、北鎌倉の先の右 R400 を新しい標の位置に直し、全線の地形と建物を作り直す。踏切を目印にして、地図を前後の向きにも合わせる。航空写真からの曲線の読み取りを、全部の曲線でやり直す。上りのシナリオで、下り線の線路が 3k015〜6k237 で消えていたのを直す</td></tr>
-          <tr><td>12/16 続き</td><td><strong>大船のまわりの景色を作る。</strong>湘南モノレールの高架と車両、駅前のホテル、道路橋と歩道橋、変電設備と詰所。上りのシナリオには、大船観音と丘、柏尾川も入れる。若宮大路の道路を、直線となめらかな曲線で引き直す。建築限界に物が入っていないかを計算で調べる道具を作る。北鎌倉の手前の R520 を、標の位置に 7m 動かす</td></tr>
-          <tr><td>12/17</td><td><strong>本線の線路を、自作の 60kg レールと PC まくらぎに替える。</strong>上り線の曲線を取材の標の値にそろえる（R390、R500、R520 など）。扇ガ谷トンネルの中の上り線は R750 に決める。限界に入っていた標識や信号機を動かす</td></tr>
-          <tr><td>12/22</td><td><strong>線路のちらつきを減らし、側線も自作の線路に替える。</strong>木まくらぎと犬くぎの線路も作る。北鎌倉の下りホームの上屋とスロープを作り、一の鳥居・二の鳥居を写真と点群から作り直す。閉塞の境界 28 か所に、黄色い継目板とインピーダンスボンドを置く。大船の南の留置線を、点群の高さまで下げる。上り線の高さの揺れをならす</td></tr>
-          <tr><td>12/23</td><td><strong>全線の分岐を、分岐器の部品に替える。</strong>鎌倉の先の下り線を、標と写真をもとに R1000 → R750 → R2000 → R750 → R1300 → R830 → R1000 → R920 に直す。隣の上り線も引き直し、地面・建物・架線を作り直す。逗子の渡り線の位置を直し、転てつ機を NS 形で作る</td></tr>
-          <tr><td>12/23 続き</td><td><strong>借りていた信号機と架線を、自作の物に替え始める。</strong>ハンディスキャナの点群 11 本を位置合わせし、大船と鎌倉のホームを実際の寸法で作る。信号機（三灯・四灯・五灯・中継）と光、ATS-P の地上子、護輪軌条を自作に替える。上下の本線の架線を、ちょう架線・補助ちょう架線・トロリ線の 3 本にする。1k525～1k571 の土留めを作る</td></tr>
-          <tr><td>12/24</td><td><strong>駅・踏切・橋・道路を作り込む。</strong>架線柱・ビーム・張力装置を自作のモデルに替える。大船の 6・7・9・10 番線を点群に合わせる。鎌倉の駅舎とホーム、逗子のホーム・石垣・跨線橋、若宮大路ガードの桁、滑川の橋と水面、大船の盛土の法枠、道路の歩道と白線を作る。踏切 16 か所に警報機・遮断機・柵、13 か所に非常ボタンを置く。建物を 1 棟ずつの構造と寸法から作り直す。テクスチャの使うメモリを減らす</td></tr>
-          <tr><td>12/25</td><td><strong>逗子の電留線 1～7 番を敷く。</strong>位置は航空写真からの推定。上下線どちらのシナリオでも、反対の線の地上子が見えるようにする。このサイトに、3D ビューワと線路の図のページを足す</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>12 月 14 日に進めたこと</h3>
-    <p>大船〜名越トンネルの先まで、区間ごとに重ねると、どの線路も航空写真のレールの上に乗るようになりました。写真の線をそのままなぞるのではなく、半径と緩和曲線を決め、レールに合うように位置を求めています。現地で曲線標を確かめた所は、標の値を優先しているので、曲線によっては写真と最大 5m ほどの差が残っています。逗子駅の構内は、これから直します。</p>
-    <figure>
-      <img src="img/line_on_photo.jpg" alt="線路に沿ってまっすぐに伸ばした航空写真 3 枚に、BVE の線路を破線で重ねた図。大船の電留線、扇ガ谷トンネル、鎌倉駅の先" loading="lazy" width="1400" height="1034">
-      <figcaption>線路に沿ってまっすぐに伸ばした航空写真に、BVE の線路を破線で重ねて確かめた図。赤が下り線、青が上り線、緑がほかの線。上から、大船の電留線の付近、扇ガ谷トンネル、鎌倉駅から若宮大路ガード。写真：国土交通省 PLATEAU 鎌倉市のオルソ写真を加工して作成</figcaption>
-    </figure>
-    <h4>大船の構内</h4>
-    <p>5 番線から 6 番線、7 番線から 6 番線への渡り線と、6・7 番線の曲線を引き直しました。南側には、電留線 4 本と引上線を足しました。</p>
-    <figure>
-      <img src="img/ofuna_points.jpg" alt="大船駅の南の分岐の所の航空写真に、BVE の線路を重ねた図" loading="lazy" width="1400" height="350">
-      <figcaption>大船駅の南の分岐。右が逗子の方。写真：国土交通省 PLATEAU 鎌倉市のオルソ写真を加工して作成</figcaption>
-    </figure>
-    <figure>
-      <img src="img/ofuna_yard.jpg" alt="大船の南の電留線の航空写真に、BVE の線路を重ねた図" loading="lazy" width="1400" height="217">
-      <figcaption>大船の南の電留線と引上線。写真：国土交通省 PLATEAU 鎌倉市のオルソ写真を加工して作成</figcaption>
-    </figure>
-    <h4>鎌倉駅と江ノ電</h4>
-    <p>下り線と下り 1 番線を、現地で確かめた曲線標の値に直しました。並んで見える江ノ電の線路も、横須賀線から見える範囲だけ敷きました。</p>
-    <figure>
-      <img src="img/kamakura_enoden.jpg" alt="鎌倉駅の航空写真に、横須賀線と江ノ電の BVE の線路を重ねた図" loading="lazy" width="1400" height="362">
-      <figcaption>鎌倉駅。黄色が江ノ電。写真：国土交通省 PLATEAU 鎌倉市のオルソ写真を加工して作成</figcaption>
-    </figure>
-    <h4>地形と草木</h4>
-    <p>直した線路に合わせて、全線の地面と建物を作り直しました。扇ガ谷トンネルの前後は、山の稜線をなめらかにし、雑草と低木を植えています。扇ガ谷ガードと若宮大路ガードの下には、道路を通しました。</p>
-    <figure>
-      <img src="img/ogigayatsu_hill.jpg" alt="扇ガ谷トンネルを鎌倉の側へ出た所の、直す前と直した後の BVE の画面" loading="lazy" width="1208" height="406">
-      <figcaption>扇ガ谷トンネルを鎌倉の側へ出た所（BVE の画面）。左が前、右が今。建物と地形は、国土交通省 PLATEAU と神奈川県のデータ（データ提供：（神奈川県環境農政局緑政部森林再生課））を加工して作成。草木は BVE飯田保線区様の素材</figcaption>
-    </figure>
-    <h4>若宮大路と鳥居</h4>
-    <p>鎌倉駅の先のガードから見える若宮大路の道路と、一の鳥居・二の鳥居を作りました。</p>
-    <figure>
-      <img src="img/wakamiya_torii.jpg" alt="若宮大路の道路と、一の鳥居、二の鳥居のモデル" loading="lazy" width="1200" height="782">
-      <figcaption>若宮大路（上）、一の鳥居（左下）、二の鳥居（右下）。確認用のビューワーの画面で、BVE での見え方ではありません。建物と地形は、国土交通省 PLATEAU と神奈川県のデータ（データ提供：（神奈川県環境農政局緑政部森林再生課））を加工して作成</figcaption>
-    </figure>
-    <h3>12 月 15〜16 日に進めたこと</h3>
-    <p>踏切と架線柱を、実物の位置に合わせました。踏切は現地の看板のキロ程、架線柱は航空レーザーの点群が根拠です。くわしい作り方は「<a href="record.html">作り方の記録</a>」にまとめました。</p>
-    <figure>
-      <img src="img/crossings_bve.jpg" alt="BVE の画面 4 枚。斜めの道路が線路を横切る踏切と、その前後の架線柱" loading="lazy" width="1246" height="936">
-      <figcaption>左上から、第三鎌倉道、小町、大町、久木の踏切（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <h3>12 月 16〜23 日に進めたこと</h3>
-    <p>線路そのものと、大船・北鎌倉の景色を作りました。寸法の根拠は「<a href="record.html#rail">作り方の記録</a>」にまとめています。</p>
-    <figure>
-      <img src="img/track_joint_bve.jpg" alt="BVE の画面 4 枚。閉塞の境界の黄色い継目板と、その下の木まくらぎ、線路のわきのインピーダンスボンドと黒い電線" loading="lazy" width="1246" height="934">
-      <figcaption>閉塞の境界（BVE の画面）。黄色い継目板の下だけが木まくらぎ。線路のわきの箱がインピーダンスボンド。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <figure>
-      <img src="img/kitakamakura_slope_bve.jpg" alt="BVE の画面 4 枚。北鎌倉駅の下りホームの白い屋根と、構内踏切へ下りるスロープ" loading="lazy" width="1246" height="888">
-      <figcaption>北鎌倉の下りホームの鎌倉寄り（BVE の画面）。スロープが構内踏切へつながる。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <figure>
-      <img src="img/monorail_bve.jpg" alt="BVE の画面 2 枚。左は、線路の上を道路橋と湘南モノレールの桁が横切る所。右は、大船駅前のホテルと、止まっているモノレール" loading="lazy" width="1246" height="467">
-      <figcaption>大船駅の南（BVE の画面）。左は 0k560 から見た道路橋と湘南モノレールの桁。右は駅前のホテルと、止まっているモノレール。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <h3>12 月 23～25 日に進めたこと</h3>
-    <p>借りていた架線柱と信号機を自作に替え、駅・踏切・橋を作りました。新しく作った物には、雨だれ・黒ずみ・さびなどの汚れを付けています。</p>
-    <figure>
-      <img src="img/catenary_bve.jpg" alt="BVE の画面 4 枚。滑車とおもりの張力装置、鉄骨の柱、ばね式の張力装置、V トラスのビーム" loading="lazy" width="1246" height="936">
-      <figcaption>作り直した架線柱と架線（BVE の画面）。左上と右上が滑車とおもりの張力装置、左下がばね式、右下が V トラスのビーム。空と草木は借用した素材（<a href="credits.html#borrowed">一覧</a>）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <figure>
-      <img src="img/platforms_bve.jpg" alt="BVE の画面 4 枚。上の 2 枚は大船、下の 2 枚は鎌倉のホームと上屋" loading="lazy" width="1246" height="879">
-      <figcaption>大船（上）と鎌倉（下）のホーム（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <figure>
-      <img src="img/enkakuji_bve.jpg" alt="BVE の画面 6 枚。北鎌倉の円覚寺の前の池と木、井桁のコンクリートの柵" loading="lazy" width="1246" height="623">
-      <figcaption>円覚寺の前（BVE の画面）。上が下り、下が上りから。草木は BVE飯田保線区様の素材を使用。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <figure>
-      <img src="img/zushi_bve.jpg" alt="BVE の画面 4 枚。逗子駅のホーム、跨線橋、石垣と白い柵" loading="lazy" width="1246" height="936">
-      <figcaption>逗子駅（BVE の画面）。ホームの上屋はまだ無い。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <figure>
-      <img src="img/stream_bve.jpg" alt="BVE の画面 2 枚。線路と道路のあいだの小川、コンクリートの土留めとガードレール" loading="lazy" width="1246" height="465">
-      <figcaption>3k547〜3k930 の左の小川と道路（BVE の画面）。建物と地形は、国土交通省 PLATEAU、神奈川県、OpenStreetMap のデータを加工して作成（<a href="credits.html#references">出典</a>）</figcaption>
-    </figure>
-    <h3>まだ残っていること</h3>
-    <ul>
-      <li><strong>標と写真の差：</strong>北鎌倉の手前の R520 と、扇ガ谷トンネルの先の左右の R420 は、標の値と航空写真が 2〜3° 合いません。逗子の手前から先は、まだ取材していません。逗子の電留線も、航空写真からの推定です。</li>
-      <li><strong>根拠の無い値：</strong>対照表にある線路の値 360 個のうち、現地で確かめた物は 119 個です。110 個は根拠の記録が無く、これから確かめます（12 月 25 日時点）。</li>
-      <li><strong>踏切：</strong>写真の無い 8 か所には、まだ警報機と遮断機がありません。扇ガ谷ガードの桁も、まだ実物の形に合わせていません。</li>
-      <li><strong>駅：</strong>逗子のホームの上屋と、大船の駅ビルは、まだ作っていません。</li>
-      <li><strong>動作の確認：</strong>今の版での全線の通し運転と、ノート PC での軽さの確認は、これからです。</li>
-    </ul>
-  </section>
-
 
   <section id="history">
     <h2>更新履歴</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>日付</th><th>内容</th></tr></thead>
         <tbody>
-          <tr><td>2013〜2017 年</td><td>最初の版を制作（557S・9755M）</td></tr>
-          <tr><td>2026 年 11 月</td><td>作り直しを開始（map.txt の整理、公開データからの沿線の自動生成、架線柱）</td></tr>
-          <tr><td>2026 年 12 月</td><td>作業を複数のセッションに分担。取材チェックリスト、点群ビューワー、配布ページを作る。現地取材（12/5・6・9）の値で、下り線と上り線の形を直す。踏切を看板のキロ程に、架線柱を点群の位置に合わせる。線路と分岐器、架線、信号機を自作の物に替え、駅・踏切・橋を作る。3D ビューワと線路の図を公開（<a href="#log">くわしい概要</a>）</td></tr>
+          <tr><th>2026/12/26</th><td>3D ビューワにハンディ LiDAR の点群を 6 か所追加</td></tr>
+          <tr><th>2026/12/25</th><td>3D ビューワと線路の図を公開。逗子の電留線を敷設</td></tr>
+          <tr><th>2026/12/17〜24</th><td>レール、分岐器、架線、信号機を自作のものに差し替え。駅のホーム、踏切の設備、橋を製作</td></tr>
+          <tr><th>2026/12/14〜16</th><td>踏切を看板のキロ程に、架線柱を点群の位置に修正</td></tr>
+          <tr><th>2026/12/5〜9</th><td>大船〜鎌倉を現地取材し、線形を修正</td></tr>
+          <tr><th>2026/12/3</th><td>このサイトを公開</td></tr>
+          <tr><th>2026/11</th><td>作り直しを開始</td></tr>
+          <tr><th>2013〜2017</th><td>最初の版を製作（557S・9755M）</td></tr>
         </tbody>
       </table>
     </div>
@@ -268,8 +71,7 @@
 
   <section id="contact">
     <h2>連絡先</h2>
-    <p>不具合の報告や感想は、よこくら（@yokokura_tce217）までどうぞ。</p>
-    <p>制作の記録は、同人誌にまとめる予定です。頒布の予定が決まったら、<a href="../index.html">雪ノ下製作所</a>のページでお知らせします。</p>
+    <p>不具合の報告や感想は、よこくら（@yokokura_tce217）までお願いします。</p>
   </section>
 </main>
 
@@ -278,12 +80,11 @@
     <nav class="footer-links" aria-label="ページの一覧">
       <a href="../index.html">雪ノ下製作所</a>
       <a href="index.html">横須賀線 トップ</a>
-      <a href="download.html">ダウンロード・導入</a>
+      <a href="download.html">ダウンロード</a>
       <a href="viewer.html">3D ビューワ</a>
       <a href="figure.html">線路の図</a>
+      <a href="record.html">作り方</a>
       <a href="about.html">制作について</a>
-      <a href="record.html">作り方の記録</a>
-      <a href="prompts.html">依頼文</a>
       <a href="credits.html">出典・利用条件</a>
     </nav>
     <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>

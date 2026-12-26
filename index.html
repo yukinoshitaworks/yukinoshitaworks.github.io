@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雪ノ下製作所</title>
-<meta name="description" content="雪ノ下製作所（主宰：よこくら）のページ。BVE Trainsim の路線データと、同人誌の制作をしています。">
+<meta name="description" content="雪ノ下製作所（主宰：よこくら）のページ。BVE Trainsim の路線データや、BVE 関連プログラムを公開しています。">
 <meta property="og:title" content="雪ノ下製作所">
-<meta property="og:description" content="BVE Trainsim の路線データと、同人誌の制作をしています。">
+<meta property="og:description" content="BVE Trainsim の路線データや、BVE 関連プログラムを公開しています。">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,9 +15,9 @@
   <div class="wrap bar">
     <a class="brand" href="index.html">雪ノ下製作所</a>
     <nav class="pages" aria-label="ページ内の目次">
-      <a href="#works">作品</a>
+      <a href="#works">路線データ</a>
+      <a href="#repos">GitHub</a>
       <a href="#books">同人誌</a>
-      <a href="#repos">リポジトリ</a>
       <a href="#about">サークルについて</a>
     </nav>
   </div>
@@ -28,17 +28,66 @@
   <div class="circle-hero">
     <p class="eyebrow">YUKINOSHITA WORKS</p>
     <h1>雪ノ下製作所</h1>
-    <p>BVE Trainsim の路線データと、その制作記の同人誌を作っているサークルです。</p>
+    <p>BVE Trainsim の路線データと、BVE 用のプラグインなどを作っています。</p>
   </div>
 
   <section id="works">
-    <h2>作品</h2>
+    <h2>路線データ</h2>
     <div class="works">
       <a class="work" href="yokosuka/index.html">
-        <span class="kind">BVE Trainsim 6 路線データ・制作中</span>
+        <span class="kind">BVE Trainsim 6・制作中</span>
         <h3>横須賀線　大船〜逗子</h3>
-        <p>現地取材の記録と、PLATEAU・航空レーザー測量などの公開データをもとに作っている路線データです。</p>
-        <span class="go">路線データのページへ →</span>
+        <p>2016 年ごろの大船〜逗子を再現した路線データ。3D ビューワでも公開しています。</p>
+        <span class="go">ページを見る →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="repos">
+    <h2>GitHub 公開リポジトリ</h2>
+    <h3>BVE 関連</h3>
+    <div class="repos">
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_MQTT_IO">
+        <strong>Bve_MQTT_IO</strong><span class="lang">C#</span>
+        <p>速度や位置、ノッチ、表示灯などを MQTT で送受信する BveEX 用プラグイン</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_Http_IO">
+        <strong>Bve_Http_IO</strong><span class="lang">C#</span>
+        <p>MQTT を使わず、HTTP で車両の状態とハンドル操作を送受信するブリッジ</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_Node-RED_Dashboard">
+        <strong>Bve_Node-RED_Dashboard</strong><span class="lang">Node-RED</span>
+        <p>速度や表示灯をブラウザに表示し、力行・制動・レバーサも操作できるダッシュボード</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_MQTT_arduino_opta">
+        <strong>Bve_MQTT_arduino_opta</strong><span class="lang">C++</span>
+        <p>ATS-P 表示灯や知らせ灯を、Arduino Opta のリレーで実物のランプに出力するファームウェア</p>
+      </a>
+      <a class="repo" href="https://github.com/yukinoshitaworks/Direct_cont">
+        <strong>Direct_cont</strong><span class="lang">Arduino</span>
+        <p>実物の直接制御器の操作をキー入力に変換するスケッチ</p>
+      </a>
+    </div>
+
+    <h3>その他</h3>
+    <div class="repos">
+      <div class="repo">
+        <strong><a href="https://github.com/yukinoshitaworks/pendulum-clock">pendulum-clock</a></strong><span class="lang">Python・HTML</span>
+        <p>3D プリンタで作る、おもり式の振り子時計の CAD データ</p>
+        <a class="demo" href="https://yukinoshitaworks.github.io/pendulum-clock/">シミュレーターを開く →</a>
+      </div>
+      <div class="repo">
+        <strong><a href="https://github.com/yukinoshitaworks/inverted-pendulum-lab">inverted-pendulum-lab</a></strong><span class="lang">HTML</span>
+        <p>倒立振子の PID 制御と強化学習（Q 学習）を比較できる学習用アプリ</p>
+        <a class="demo" href="https://yukinoshitaworks.github.io/inverted-pendulum-lab/">アプリを開く →</a>
+      </div>
+    </div>
+
+    <h3>このサイト</h3>
+    <div class="repos">
+      <a class="repo" href="https://github.com/yukinoshitaworks/yukinoshitaworks.github.io">
+        <strong>yukinoshitaworks.github.io</strong><span class="lang">HTML</span>
+        <p>このサイトのソース</p>
       </a>
     </div>
   </section>
@@ -49,50 +98,7 @@
       <div class="work soon">
         <span class="kind">制作中</span>
         <h3>AIと作るBVE路線データ（仮）</h3>
-        <p>横須賀線の路線データを、AI（Claude）と相談しながら作り直した記録です。頒布の予定が決まったら、ここでお知らせします。</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="repos">
-    <h2>GitHub のリポジトリ</h2>
-    <p class="note">公開しているリポジトリです（<a href="https://github.com/yukinoshitaworks">github.com/yukinoshitaworks</a>）。</p>
-
-    <h3>BVE と実物の機器をつなぐ</h3>
-    <div class="repos">
-      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_MQTT_IO">
-        <strong>Bve_MQTT_IO</strong><span class="lang">C#</span>
-        <p>BVE Trainsim の走行状態（速度・位置・ノッチ・表示灯など）を MQTT で送り、外から操作もできる BveEX の車両プラグイン。</p>
-      </a>
-      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_Http_IO">
-        <strong>Bve_Http_IO</strong><span class="lang">C#</span>
-        <p>MQTT のブローカーを使わず、HTTP で車両の状態とハンドル操作をやり取りするブリッジ。</p>
-      </a>
-      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_Node-RED_Dashboard">
-        <strong>Bve_Node-RED_Dashboard</strong><span class="lang">Node-RED</span>
-        <p>速度・距離程・表示灯をブラウザで見て、力行・制動・レバーサを送れる Node-RED のダッシュボード。</p>
-      </a>
-      <a class="repo" href="https://github.com/yukinoshitaworks/Bve_MQTT_arduino_opta">
-        <strong>Bve_MQTT_arduino_opta</strong><span class="lang">C++</span>
-        <p>MQTT で受けた ATS-P 表示灯や知らせ灯を、Arduino Opta のリレーで実物のランプに出すファームウェア。</p>
-      </a>
-      <a class="repo" href="https://github.com/yukinoshitaworks/Direct_cont">
-        <strong>Direct_cont</strong><span class="lang">Arduino</span>
-        <p>実物の直接制御器の指令線を Arduino で読み取り、キー入力にして運転するスケッチ。</p>
-      </a>
-    </div>
-
-    <h3>そのほか</h3>
-    <div class="repos">
-      <div class="repo">
-        <strong><a href="https://github.com/yukinoshitaworks/pendulum-clock">pendulum-clock</a></strong><span class="lang">Python・HTML</span>
-        <p>3D プリンタで作る、おもり式の振り子時計の CAD と、ブラウザで動くシミュレーター。</p>
-        <a class="demo" href="https://yukinoshitaworks.github.io/pendulum-clock/">シミュレーターを開く →</a>
-      </div>
-      <div class="repo">
-        <strong><a href="https://github.com/yukinoshitaworks/inverted-pendulum-lab">inverted-pendulum-lab</a></strong><span class="lang">HTML</span>
-        <p>倒立振子で、PID 制御と強化学習（Q 学習）を見比べられる学習用のアプリ。</p>
-        <a class="demo" href="https://yukinoshitaworks.github.io/inverted-pendulum-lab/">アプリを開く →</a>
+        <p>横須賀線の路線データを AI（Claude）で作り直した記録。頒布日は未定です。</p>
       </div>
     </div>
   </section>
