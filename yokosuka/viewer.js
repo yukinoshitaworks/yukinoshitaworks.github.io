@@ -27,18 +27,29 @@ layout(location=0) in vec3 p; layout(location=1) in vec3 c; uniform mat4 vp; uni
 void main(){ vec3 q = p + org; q.z = -q.z; gl_Position = vp*vec4(q,1.); gl_PointSize = clamp(sz.x/max(gl_Position.w,.1), sz.y, sz.y*9.); k = c; }`;
 const PFS = `#version 300 es
 precision mediump float; in vec3 k; out vec4 o; void main(){ vec2 r = gl_PointCoord-.5; if(dot(r,r)>.25) discard; o = vec4(k,1.); }`;
+// 空と雲（コードで描いた物。BVE6 の空の絵は使っていない）
+const SVS = `#version 300 es
+out vec2 n; void main(){ n = vec2(gl_VertexID==1?3.:-1., gl_VertexID==2?3.:-1.); gl_Position = vec4(n,1.,1.); }`;
+const SFS = `#version 300 es
+precision highp float; in vec2 n; uniform vec3 r, u, f; uniform vec3 k; uniform vec3 sky; out vec4 o;
+float h(vec2 p){ p = fract(p*vec2(.1031,.1030)); p += dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
+float v(vec2 p){ vec2 i = floor(p), q = fract(p); q = q*q*(3.-2.*q); return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),q.x),q.y); }
+void main(){ vec3 d = normalize(f + r*n.x*k.x + u*(n.y-k.z)*k.y); float e = max(d.y,0.); vec3 c = mix(sky, vec3(.45,.66,.90), smoothstep(0.,.55,e));
+ vec2 p = d.xz/(e+.12)*1.6; float a = 0., w = .5; for(int i=0;i<5;i++){ a += w*v(p); p = p*2.03+7.1; w *= .5; }
+ o = vec4(mix(c, vec3(.97,.98,.99), smoothstep(.44,.72,a)*smoothstep(0.,.10,e)*.85), 1.); }`;
 function prog(v, f) {
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
   gl.linkProgram(p); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u };
 }
-const PM = prog(VS, FS), PP = prog(PVS, PFS);
+const PM = prog(VS, FS), PP = prog(PVS, PFS), PS = prog(SVS, SFS);
 const ANISO = gl.getExtension("EXT_texture_filter_anisotropic");
 const white = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, white); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
 
 // ---------------------------------------------------------------- 束を読む
+let ver = ""; // データの版。前の版がブラウザに残っていても、混ざらないようにする
 async function unzip(url) {
-  const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
+  const r = await fetch(url + (ver && (url.includes("?") ? "&v=" : "?v=") + ver)); if (!r.ok) throw new Error(url + " " + r.status);
   const b = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   const n = new Uint32Array(b, 0, 1)[0]; return { h: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), b: new Uint8Array(b, 4 + n) };
 }
@@ -127,7 +138,7 @@ let route = null, common = null, parts = null, points = [];
 const chunks = new Map(); // 番号 → {org, draws} か "読み込み中"
 const clouds = new Map(); // 番号 → {a, n, lo}
 let loading = 0, busy = false;
-const st = { mode: "route", s: 0, track: "下り", side: 0, h: 2.6, yaw: 0, pitch: -0.03, fov: 58, play: false, speed: 60, str: true, pts: false, part: 0, oy: 0.7, op: 0.28, od: 1 };
+const st = { mode: "route", s: 0, track: "下り", side: 0, h: 2.6, yaw: 0, pitch: 0, fov: 41.3, play: false, speed: 60, str: true, pts: false, part: 0, oy: 0.7, op: 0.28, od: 1 };
 const kiloText = s => { let k = Math.round(s - route.ys); if (k < 0) k += 46520; return Math.floor(k / 1000) + "k" + String(k % 1000).padStart(3, "0"); };
 const sMax = () => (route.tracks["下り"].length / 3 - 2) * route.step;
 function at(s, name) {
@@ -151,7 +162,7 @@ async function pump() { // 近い順に 1 つずつ読む
     }
     if (st.pts) for (let i = 0; i < points.length; i++) {
       const q = points[i], s0 = q.k0 + route.ys, s1 = q.k1 + route.ys; if (clouds.has(i) || st.s < s0 - 500 || st.s > s1 + 500) continue;
-      say("点群を読み込み中… " + q.name); const { h, b } = await unzip(V + q.file), n = h.n, a = gl.createVertexArray(), P = new Float32Array(n * 3), K = new Uint8Array(n * 4);
+      say("点群を読み込み中… " + q.name); const { h, b } = await unzip(V + q.file + "?n=" + q.size), n = h.n, a = gl.createVertexArray(), P = new Float32Array(n * 3), K = new Uint8Array(n * 4);
       for (let j = 0; j < 3; j++) { const e = plane(b, j * 2 * n, n), c = 6 * n + j * n; for (let k = 0; k < n; k++) { P[k * 3 + j] = e[k] * h.st[j]; K[k * 4 + j] = b[c + k]; } }
       gl.bindVertexArray(a); for (const [l, z, d, t, nm] of [[0, 3, P, gl.FLOAT, false], [1, 4, K, gl.UNSIGNED_BYTE, true]]) { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, z, t, nm, 0, 0); }
       gl.bindVertexArray(null); clouds.set(i, { a, n, lo: h.lo, sz: q.sz || 1 }); redraw();
@@ -164,7 +175,9 @@ function say(t) { msg.textContent = t; msg.hidden = !t; }
 
 // ---------------------------------------------------------------- 描く
 let need = false; function redraw() { if (!need) { need = true; requestAnimationFrame(frame); } }
-function persp(fov, asp, n, f) { const t = 1 / Math.tan(fov / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
+const CAB = 41.3, SHIFT = .367; // BVE6 の画面から測った縦の画角（度）と、地平線の高さ（まん中から上へ、画面の半分を 1 とする）
+const fov0 = () => st.h > 6 ? 58 : CAB;
+function persp(fov, asp, n, f, up = 0) { const t = 1 / Math.tan(fov / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, -up, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
 function mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
 function rot(yaw, pitch) { const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch); // 前 = (sin yaw, 0, -cos yaw)
   return [c, -s * b, -s * a, 0, 0, a, -b, 0, s, c * b, c * a, 0, 0, 0, 0, 1]; }
@@ -206,7 +219,11 @@ function frame(now) {
   const asp = W / H, fv = st.fov * Math.PI / 180, fov = asp < 1 ? 2 * Math.atan(Math.tan(fv / 2) / Math.max(asp, .62)) * .86 : fv;
   if (st.mode === "route") {
     const q = pose(st.s, st.track, st.track === "上り"), yaw = q.hd + st.yaw, pitch = st.pitch + q.gr * Math.cos(st.yaw), cam = [q.p[0], q.p[1] + st.h, q.p[2]];
-    const vp = mul(persp(fov, asp, .25, 2600), rot(yaw, pitch));
+    const up = st.h > 6 || only ? 0 : asp < 1 ? SHIFT / 2 : SHIFT, vp = mul(persp(fov, asp, .25, 2600, up), rot(yaw, pitch));
+    if (!only) {
+      const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch), y = Math.tan(fov / 2);
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.useProgram(PS.p); gl.uniform3f(PS.u.r, c, 0, -s); gl.uniform3f(PS.u.u, -s * b, a, -c * b); gl.uniform3f(PS.u.f, s * a, b, c * a); gl.uniform3f(PS.u.k, y * asp, y, up); gl.uniform3fv(PS.u.sky, SKY); gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+    }
     if (st.str) drawList([...chunks.values()].filter(k => k.draws), cam, vp, [AHEAD * .72, AHEAD + 60], PHONE ? [12, 55] : [25, 100]);
     if (st.pts) {
       gl.disable(gl.CULL_FACE); gl.useProgram(PP.p); gl.uniformMatrix4fv(PP.u.vp, false, vp);
@@ -258,16 +275,17 @@ cv.addEventListener("keydown", e => {
 $("v-s").addEventListener("input", e => { setPlay(false); go(+e.target.value); });
 $("v-play").addEventListener("click", () => setPlay(!st.play));
 $("v-speed").addEventListener("change", e => { st.speed = +e.target.value; });
-$("v-front").addEventListener("click", () => { st.yaw = 0; st.pitch = st.h > 6 ? -.45 : -.03; st.fov = 58; redraw(); });
+$("v-front").addEventListener("click", () => { st.yaw = 0; st.pitch = st.h > 6 ? -.45 : 0; st.fov = fov0(); redraw(); });
 for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => setMode(b.dataset.mode));
 for (const b of document.querySelectorAll("[data-track]")) b.addEventListener("click", () => { st.track = b.dataset.track; st.yaw = 0; press("[data-track]", x => x === b); redraw(); pump(); });
-for (const b of document.querySelectorAll("[data-h]")) b.addEventListener("click", () => { st.h = +b.dataset.h; st.pitch = st.h > 6 ? -.45 : -.03; press("[data-h]", x => x === b); redraw(); });
+for (const b of document.querySelectorAll("[data-h]")) b.addEventListener("click", () => { st.h = +b.dataset.h; st.pitch = st.h > 6 ? -.45 : 0; st.fov = fov0(); press("[data-h]", x => x === b); redraw(); });
 $("v-str").addEventListener("change", e => { st.str = e.target.checked; redraw(); pump(); });
 $("v-pts").addEventListener("change", e => { st.pts = e.target.checked; redraw(); pump(); });
 for (const b of document.querySelectorAll("[data-jump]")) b.addEventListener("click", () => {
-  setPlay(false); st.yaw = +(b.dataset.yaw || 0); st.pitch = +(b.dataset.pitch || (st.h > 6 ? -.45 : -.03)); st.fov = 58;
-  if (b.dataset.pts) { st.pts = $("v-pts").checked = true; st.str = $("v-str").checked = false; st.h = +(b.dataset.eye || 9); st.pitch = +(b.dataset.pitch || -.3); press("[data-h]", x => +x.dataset.h === st.h); }
-  else if (!st.str) { st.str = $("v-str").checked = true; st.pts = $("v-pts").checked = false; st.h = 2.6; st.pitch = -.03; press("[data-h]", x => +x.dataset.h === 2.6); }
+  setPlay(false); if (b.dataset.yaw && st.track === "上り") { st.track = "下り"; press("[data-track]", x => x.dataset.track === "下り"); } // 向きの付いた場所は下り線から見る
+  st.yaw = +(b.dataset.yaw || 0); st.pitch = +(b.dataset.pitch || (st.h > 6 ? -.45 : 0)); st.fov = fov0();
+  if (b.dataset.pts) { st.pts = $("v-pts").checked = true; st.str = $("v-str").checked = false; st.h = +(b.dataset.eye || 9); st.pitch = +(b.dataset.pitch || -.3); st.fov = 58; press("[data-h]", x => +x.dataset.h === st.h); }
+  else if (!st.str) { st.str = $("v-str").checked = true; st.pts = $("v-pts").checked = false; st.h = 2.6; st.pitch = 0; st.fov = CAB; press("[data-h]", x => +x.dataset.h === 2.6); }
   go(+b.dataset.jump + route.ys);
 });
 new ResizeObserver(redraw).observe(cv);
@@ -275,7 +293,8 @@ cv.addEventListener("webglcontextlost", e => { e.preventDefault(); say("表示�
 
 (async () => {
   try {
-    const [r, p, c] = await Promise.all([fetch(V + "route.json").then(x => x.json()), fetch(V + "points.json").then(x => x.json()), unzip(V + "common.bin")]);
+    const get = f => fetch(V + f, { cache: "no-cache" }).then(x => x.json());
+    const r = await get("route.json"); ver = r.v || ""; const [p, c] = await Promise.all([get("points.json"), unzip(V + "common.bin")]);
     common = c; route = r; points = p; $("v-s").max = Math.floor(sMax()); $("v-s").min = 5;
     const h = new URLSearchParams(location.hash.slice(1)), k = parseFloat(h.get("k")); go(isFinite(k) ? k + r.ys : 60 + r.ys);
     if (h.get("mode") === "part") setMode("part");

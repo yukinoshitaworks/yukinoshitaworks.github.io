@@ -28,7 +28,7 @@
 <main class="wrap">
   <div class="page-title">
     <h1>3D ビューワ</h1>
-    <p>制作中の路線（<!--DATE-->2026 年 12 月 25 日<!--/DATE-->の版）と、点群のサンプルを、ブラウザで見られます。</p>
+    <p>制作中の路線（<!--DATE-->2026 年 12 月 26 日<!--/DATE-->の版）と、点群のサンプルを、ブラウザで見られます。</p>
   </div>
 
   <div class="v-tabs" role="group" aria-label="見る物">
@@ -58,8 +58,11 @@
     <div class="v-row"><span class="v-lab">場所</span>
       <button type="button" data-jump="60">大船の南</button><button type="button" data-jump="2160">北鎌倉</button><button type="button" data-jump="2640">第三鎌倉道踏切</button><button type="button" data-jump="3560">扇ガ谷</button><button type="button" data-jump="4240">鎌倉</button><button type="button" data-jump="4640" data-yaw="1.2">若宮大路</button><button type="button" data-jump="5560">名越</button><button type="button" data-jump="8020">逗子</button>
     </div>
-    <div class="v-row"><span class="v-lab">点群</span>
-      <button type="button" data-jump="130" data-pts="1">大船の先</button><button type="button" data-jump="2140" data-pts="1">北鎌倉</button><button type="button" data-jump="2371" data-pts="1" data-eye="4.5" data-yaw="-0.75" data-pitch="-0.05">円覚寺の入口</button><button type="button" data-jump="4150" data-pts="1">鎌倉</button><button type="button" data-jump="7930" data-pts="1">逗子の手前</button>
+    <div class="v-row"><span class="v-lab">点群（歩いて測った）</span>
+      <button type="button" data-jump="1464" data-pts="1" data-eye="8" data-yaw="0.0" data-pitch="-0.32">第二鎌倉道踏切</button><button type="button" data-jump="1822" data-pts="1" data-eye="8" data-yaw="0.0" data-pitch="-0.32">権兵衛踏切</button><button type="button" data-jump="1957" data-pts="1" data-eye="8" data-yaw="0.0" data-pitch="-0.32">北鎌倉第一踏切</button><button type="button" data-jump="2371" data-pts="1" data-eye="4.5" data-yaw="-0.75" data-pitch="-0.05">円覚寺の入口</button><button type="button" data-jump="3838" data-pts="1" data-eye="8" data-yaw="0.0" data-pitch="-0.42">寿福寺踏切</button><button type="button" data-jump="4295" data-pts="1" data-eye="8" data-yaw="0.1" data-pitch="-0.42">小町踏切</button><button type="button" data-jump="4442" data-pts="1" data-eye="2.4" data-yaw="0.12" data-pitch="-0.02">鎌倉のホーム</button>
+    </div>
+    <div class="v-row"><span class="v-lab">点群（県）</span>
+      <button type="button" data-jump="130" data-pts="1">大船の先</button><button type="button" data-jump="2140" data-pts="1">北鎌倉</button><button type="button" data-jump="4150" data-pts="1">鎌倉</button><button type="button" data-jump="7930" data-pts="1">逗子の手前</button>
     </div>
   </div>
 
@@ -74,7 +77,7 @@
       <tr><th>見回す</th><td>画面をドラッグ</td></tr>
       <tr><th>前後に動く</th><td>マウスのホイール、キロ程のつまみ、↑↓キー</td></tr>
       <tr><th>拡大</th><td>2 本の指で広げる、Ctrl ＋ ホイール、＋−キー</td></tr>
-      <tr><th>点群を重ねる</th><td>「点群」に印を付ける。点群があるのは、上の「点群」の 5 か所だけ</td></tr>
+      <tr><th>点群を重ねる</th><td>「点群」に印を付ける。点群があるのは、上の「点群」の 11 か所だけ</td></tr>
     </tbody></table></div>
     <p class="note">場所を動かすと、その付近のデータだけを読み込みます（1 か所で数 MB〜10MB ほど）。全線を見ると約 50MB になります。</p>
   </section>
@@ -93,8 +96,8 @@
     <h2>出典</h2>
     <ul>
       <li>建物・地形・地面の写真：国土交通省 PLATEAU ウェブサイトの 3D都市モデル（鎌倉市 2024年度）を加工して作成</li>
-      <li>「円覚寺の入口」の点群：2025 年 11 月に、手持ちのスキャナで歩いて測った自分の点群。5cm ごとに 1 点へ減らしている</li>
-      <li>ほかの点群・地形・高さ：データ提供：（神奈川県環境農政局緑政部森林再生課）　神奈川県 令和3年度 3次元点群（CC BY）を加工して作成</li>
+      <li>「歩いて測った」点群：2025 年 11 月と 2026 年 12 月に、手持ちのスキャナで測った自分の点群。円覚寺の入口は 5cm、ほかの 6 か所は 10cm ごとに 1 点へ減らしている</li>
+      <li>「県」の点群・地形・高さ：データ提供：（神奈川県環境農政局緑政部森林再生課）　神奈川県 令和3年度 3次元点群（CC BY）を加工して作成</li>
       <li>県の点群の色：PLATEAU の航空写真（鎌倉市）と、国土地理院 地理院タイルの全国最新写真（逗子市）から付けたもの</li>
       <li>逗子市の道路：© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>（ODbL）のデータを加工して作成</li>
     </ul>
