@@ -20,7 +20,6 @@
 .v-panel button, .v-panel select { font: inherit; font-size: .88rem; color: var(--navy); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .v-panel button:hover { border-color: var(--navy); }
 .v-panel button[aria-pressed="true"] { background: var(--cream); color: var(--navy-deep); border-color: #d8c890; font-weight: 700; }
-.v-panel button.v-main { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; min-width: 5em; }
 .v-panel select { border-radius: 6px; padding: 4px 6px; }
 .v-seg { display: inline-flex; }
 .v-seg button { border-radius: 0; margin-left: -1px; }

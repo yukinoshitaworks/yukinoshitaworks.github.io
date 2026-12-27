@@ -6,7 +6,7 @@
 <title>3D ビューワ｜横須賀線 BVE路線データ</title>
 <meta name="description" content="制作中の横須賀線（大船〜逗子）の路線データと点群、自作のストラクチャをブラウザで見られます。">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="viewer.css?v=1227">
 </head>
 <body>
 <header class="site">
@@ -42,14 +42,12 @@
 
   <div id="v-route" class="v-panel">
     <div class="v-row v-run">
-      <button type="button" id="v-play" class="v-main" aria-pressed="false">走る</button>
       <output id="v-kilo" for="v-s">0k000</output>
       <input type="range" id="v-s" min="5" max="9300" step="1" value="60" aria-label="キロ程">
     </div>
     <div class="v-row">
       <span class="v-seg" role="group" aria-label="線"><button type="button" data-track="下り" aria-pressed="true">下り線</button><button type="button" data-track="上り" aria-pressed="false">上り線</button></span>
       <span class="v-seg" role="group" aria-label="目の高さ"><button type="button" data-h="2.6" aria-pressed="true">運転台</button><button type="button" data-h="9" aria-pressed="false">高い所</button><button type="button" data-h="45" aria-pressed="false">空から</button></span>
-      <label>速度 <select id="v-speed"><option value="30">30km/h</option><option value="60" selected>60km/h</option><option value="95">95km/h</option><option value="200">早送り</option></select></label>
       <button type="button" id="v-front">正面を向く</button>
       <label class="v-chk"><input type="checkbox" id="v-str" checked>路線</label>
       <label class="v-chk"><input type="checkbox" id="v-pts">点群</label>
@@ -113,6 +111,6 @@
     <p>横須賀線 BVE路線データ　作者：よこくら（雪ノ下製作所）（@yokokura_tce217）</p>
   </div>
 </footer>
-<script src="viewer.js"></script>
+<script src="viewer.js?v=1227"></script>
 </body>
 </html>

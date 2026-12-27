@@ -138,7 +138,7 @@ let route = null, common = null, parts = null, points = [];
 const chunks = new Map(); // 番号 → {org, draws} か "読み込み中"
 const clouds = new Map(); // 番号 → {a, n, lo}
 let loading = 0, busy = false;
-const st = { mode: "route", s: 0, track: "下り", side: 0, h: 2.6, yaw: 0, pitch: 0, fov: 41.3, play: false, speed: 60, str: true, pts: false, part: 0, oy: 0.7, op: 0.28, od: 1 };
+const st = { mode: "route", s: 0, track: "下り", side: 0, h: 2.6, yaw: 0, pitch: 0, fov: 41.3, str: true, pts: false, part: 0, oy: 0.7, op: 0.28, od: 1 };
 const kiloText = s => { let k = Math.round(s - route.ys); if (k < 0) k += 46520; return Math.floor(k / 1000) + "k" + String(k % 1000).padStart(3, "0"); };
 const sMax = () => (route.tracks["下り"].length / 3 - 2) * route.step;
 function at(s, name) {
@@ -209,11 +209,9 @@ function drawList(list, cam, vp, fog, lod) {
   }
   gl.disable(gl.BLEND); gl.depthMask(true); gl.bindVertexArray(null);
 }
-let last = 0;
-function frame(now) {
-  need = false; const dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
+function frame() {
+  need = false;
   if (!route) return;
-  if (st.play) { const f = st.track === "上り" ? -1 : 1; st.s += f * st.speed / 3.6 * dt; if (st.s < 5 || st.s > sMax() - 5) setPlay(false); clampS(); syncUI(); pump(); }
   const dpr = Math.min(devicePixelRatio || 1, PHONE ? 1.6 : 2), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   gl.viewport(0, 0, W, H); const only = st.mode === "route" && st.pts && !st.str; gl.clearColor(...(only ? [.05, .09, .17] : SKY), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.frontFace(gl.CW); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   const asp = W / H, fv = st.fov * Math.PI / 180, fov = asp < 1 ? 2 * Math.atan(Math.tan(fv / 2) / Math.max(asp, .62)) * .86 : fv;
@@ -233,12 +231,10 @@ function frame(now) {
     const m = parts.h.parts[st.part], R = m.dist * st.od, yaw = st.oy, pitch = -st.op, c = m.c, f = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
     drawList([{ org: [0, 0, 0], draws: parts.cur }], [c[0] - f[0] * R, c[1] - f[1] * R, c[2] - f[2] * R], mul(persp(38 * Math.PI / 180 * (asp < 1 ? 1.5 : 1), asp, R * .02, R * 40), rot(yaw, pitch)), [1e8, 2e8]);
   }
-  if (st.play) redraw();
 }
 
 // ---------------------------------------------------------------- 操作
 function clampS() { st.s = Math.max(5, Math.min(sMax() - 5, st.s)); }
-function setPlay(on) { st.play = on; $("v-play").textContent = on ? "止める" : "走る"; $("v-play").setAttribute("aria-pressed", on); if (on) { last = performance.now(); redraw(); } }
 function syncUI() { $("v-s").value = st.s; $("v-kilo").textContent = kiloText(st.s); $("v-s").setAttribute("aria-valuetext", kiloText(st.s)); }
 function go(s) { st.s = s; clampS(); syncUI(); redraw(); pump(); }
 function press(sel, on) { for (const b of document.querySelectorAll(sel)) b.setAttribute("aria-pressed", String(on(b))); }
@@ -248,7 +244,7 @@ async function setPart(i) {
   const old = parts.cur; parts.cur = null; const d = await build(parts, m.place); if (st.part !== i) { free(d); return; } if (old) free(old); parts.cur = d; redraw();
 }
 async function setMode(m) {
-  st.mode = m; setPlay(false); press("[data-mode]", b => b.dataset.mode === m); $("v-route").hidden = m !== "route"; $("v-parts").hidden = m !== "part";
+  st.mode = m; press("[data-mode]", b => b.dataset.mode === m); $("v-route").hidden = m !== "route"; $("v-parts").hidden = m !== "part";
   if (m === "part") {
     if (!parts) { say("読み込み中…"); try { parts = await unzip(V + "parts.bin"); } catch (e) { say("読み込めませんでした。"); return; } say("");
       parts.h.parts.forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.dataset.part = i; b.textContent = p.name; b.addEventListener("click", () => setPart(i)); $("v-part-list").appendChild(b); }); }
@@ -270,11 +266,9 @@ cv.addEventListener("wheel", e => { e.preventDefault(); if (st.mode === "route" 
 cv.addEventListener("keydown", e => {
   const f = st.track === "上り" ? -1 : 1, d = { ArrowUp: 5, w: 5, ArrowDown: -5, s: -5, PageUp: 50, PageDown: -50 }[e.key];
   if (st.mode === "route" && d) go(st.s + d * f); else if (e.key === "ArrowLeft") { st.mode === "route" ? st.yaw -= .06 : st.oy += .1; } else if (e.key === "ArrowRight") { st.mode === "route" ? st.yaw += .06 : st.oy -= .1; }
-  else if (e.key === "+") zoom(.9); else if (e.key === "-") zoom(1.1); else if (e.key === " " && st.mode === "route") setPlay(!st.play); else return; e.preventDefault(); redraw();
+  else if (e.key === "+") zoom(.9); else if (e.key === "-") zoom(1.1); else return; e.preventDefault(); redraw();
 });
-$("v-s").addEventListener("input", e => { setPlay(false); go(+e.target.value); });
-$("v-play").addEventListener("click", () => setPlay(!st.play));
-$("v-speed").addEventListener("change", e => { st.speed = +e.target.value; });
+$("v-s").addEventListener("input", e => go(+e.target.value));
 $("v-front").addEventListener("click", () => { st.yaw = 0; st.pitch = st.h > 6 ? -.45 : 0; st.fov = fov0(); redraw(); });
 for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => setMode(b.dataset.mode));
 for (const b of document.querySelectorAll("[data-track]")) b.addEventListener("click", () => { st.track = b.dataset.track; st.yaw = 0; press("[data-track]", x => x === b); redraw(); pump(); });
@@ -282,7 +276,7 @@ for (const b of document.querySelectorAll("[data-h]")) b.addEventListener("click
 $("v-str").addEventListener("change", e => { st.str = e.target.checked; redraw(); pump(); });
 $("v-pts").addEventListener("change", e => { st.pts = e.target.checked; redraw(); pump(); });
 for (const b of document.querySelectorAll("[data-jump]")) b.addEventListener("click", () => {
-  setPlay(false); if (b.dataset.yaw && st.track === "上り") { st.track = "下り"; press("[data-track]", x => x.dataset.track === "下り"); } // 向きの付いた場所は下り線から見る
+  if (b.dataset.yaw && st.track === "上り") { st.track = "下り"; press("[data-track]", x => x.dataset.track === "下り"); } // 向きの付いた場所は下り線から見る
   st.yaw = +(b.dataset.yaw || 0); st.pitch = +(b.dataset.pitch || (st.h > 6 ? -.45 : 0)); st.fov = fov0();
   if (b.dataset.pts) { st.pts = $("v-pts").checked = true; st.str = $("v-str").checked = false; st.h = +(b.dataset.eye || 9); st.pitch = +(b.dataset.pitch || -.3); st.fov = 58; press("[data-h]", x => +x.dataset.h === st.h); }
   else if (!st.str) { st.str = $("v-str").checked = true; st.pts = $("v-pts").checked = false; st.h = 2.6; st.pitch = 0; st.fov = CAB; press("[data-h]", x => +x.dataset.h === 2.6); }
@@ -300,5 +294,5 @@ cv.addEventListener("webglcontextlost", e => { e.preventDefault(); say("表示�
     if (h.get("mode") === "part") setMode("part");
   } catch (e) { say("データを読み込めませんでした。"); console.error(e); }
 })();
-window.bveView = { st, redraw, pump, chunks, tex, go, draw: () => frame(performance.now()), get busy() { return busy; } }; // 確認用
+window.bveView = { st, redraw, pump, chunks, tex, go, draw: frame, get busy() { return busy; } }; // 確認用
 })();
